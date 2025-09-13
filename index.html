@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="stochastic.png">
+   <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+       
+  <script type="text/javascript" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-MML-AM_CHTML">
+  </script>
+  
+  <title>Stochastic Calculus in C++- Book</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; }
+    header { background:rgb(5, 18, 98); color: white; padding: 10px; text-align: center;border-left: 8px solid yellow; 
+    border-right: 8px solid yellow;  }
+    #sidebar { width: 250px; background: #f4f4f4; padding: 10px; height: 100vh; overflow-y: auto; }
+    #content { flex: 1; padding: 20px; }
+    a { text-decoration: none; color: #003366; display: block; margin: 5px 0; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 150px; margin: 10px auto; display: block; }
+    .chapter { margin-bottom: 40px; }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <img src="stochastic.png" alt="Book Cover">
+   <p><i>Stochastic Calculus in C++</i></p>
+
+    <p><strong>Author: Medhat ullah</strong></p>
+    <nav>
+      <nav>
+    <a href="#ch1">1. Introduction</a>
+        <a href="#ch1-1">• Why Stochastic Calculus?</a>
+        <a href="#ch1-2">• Deterministic vs. Stochastic Models</a>
+        <a href="#ch1-3">• C++ for Quantitative Finance</a>
+
+    <a href="#ch2">2. Probability Theory Refresher</a>
+        <a href="#ch2-1">• Random Variables and Distributions</a>
+        <a href="#ch2-2">• Gaussian Distribution</a>
+        <a href="#ch2-3">• Conditional Expectation</a>
+
+    <a href="#ch3">3. Stochastic Processes</a>
+        <a href="#ch3-1">• Brownian Motion</a>
+        <a href="#ch3-2">• Martingales</a>
+        <a href="#ch3-3">• Quadratic Variation</a>
+
+    <a href="#ch4">4. Ito Calculus</a>
+        <a href="#ch4-1">• Ito Integral</a>
+        <a href="#ch4-2">• Ito’s Lemma</a>
+        <a href="#ch4-3">• Stochastic Differential Equations</a>
+
+    <a href="#ch5">5. Numerical Methods for SDEs</a>
+        <a href="#ch5-1">• Euler–Maruyama Scheme</a>
+        <a href="#ch5-2">• Milstein Scheme</a>
+        <a href="#ch5-3">• Strong vs. Weak Convergence</a>
+
+    <a href="#ch6">6. Monte Carlo Methods</a>
+        <a href="#ch6-1">• Random Number Generation in C++</a>
+        <a href="#ch6-2">• Variance Reduction Techniques</a>
+        <a href="#ch6-3">• Simulating Brownian Paths</a>
+
+    <a href="#ch7">7. PDE and Stochastic Calculus</a>
+        <a href="#ch7-1">• Feynman–Kac Formula</a>
+        <a href="#ch7-2">• SDEs and PDEs Connection</a>
+        <a href="#ch7-3">• Finite Difference Methods in C++</a>
+
+    <a href="#ch8">8. C++ Basics for Stochastic Modeling</a>
+        <a href="#ch8-1">• Classes and Templates</a>
+        <a href="#ch8-2">• Numerical Libraries</a>
+        <a href="#ch8-3">• Efficiency Considerations</a>
+
+    <a href="#ch9">9. Building a Stochastic Process Library</a>
+        <a href="#ch9-1">• Random Number Generators</a>
+        <a href="#ch9-2">• Brownian Motion Simulation</a>
+        <a href="#ch9-3">• General SDE Solver</a>
+
+    <a href="#ch10">10. Advanced C++ Techniques</a>
+        <a href="#ch10-1">• Multithreading Simulations</a>
+        <a href="#ch10-2">• Performance Tuning</a>
+        <a href="#ch10-3">• Memory Management</a>
+
+    <a href="#ch11">11. Arbitrage and Risk-Neutral Pricing</a>
+        <a href="#ch11-1">• Arbitrage-Free Markets</a>
+        <a href="#ch11-2">• Martingale Measures</a>
+        <a href="#ch11-3">• Black–Scholes Model</a>
+
+    <a href="#ch12">12. Option Pricing in C++</a>
+        <a href="#ch12-1">• European Options</a>
+        <a href="#ch12-2">• Binomial Model</a>
+        <a href="#ch12-3">• Greeks Computation</a>
+
+    <a href="#ch13">13. Exotic Derivatives</a>
+        <a href="#ch13-1">• Asian Options</a>
+        <a href="#ch13-2">• Barrier Options</a>
+        <a href="#ch13-3">• Monte Carlo Pricing</a>
+
+    <a href="#ch14">14. Interest Rate Models</a>
+        <a href="#ch14-1">• Vasicek Model</a>
+        <a href="#ch14-2">• CIR Model</a>
+        <a href="#ch14-3">• Hull–White Model</a>
+
+    <a href="#ch15">15. Portfolio Optimization & Risk Management</a>
+        <a href="#ch15-1">• Value-at-Risk (VaR)</a>
+        <a href="#ch15-2">• Hedging Strategies</a>
+        <a href="#ch15-3">• Numerical Experiments</a>
+
+    <a href="#ch16">16. Beyond Finance</a>
+        <a href="#ch16-1">• Applications in Physics</a>
+        <a href="#ch16-2">• Applications in Biology</a>
+        <a href="#ch16-3">• Engineering Simulations</a>
+
+    <a href="#ch17">17. Challenges & Open Problems</a>
+        <a href="#ch17-1">• Numerical Stability</a>
+        <a href="#ch17-2">• Model Risk</a>
+        <a href="#ch17-3">• Machine Learning + Stochastic Calculus</a>
+</nav>
+
+
+
+     
+
+
+   
+  
+  </div>
+
+  <div id="content">
+    <header>
+      <h1>Stochastic calculus in C++</h1>
+      <p>Author: Medhat Ullah</p>
+    </header>
+
+    <p id="ch1">
+    <strong>Chapter 1 – Introduction</strong><br><br>
+    Stochastic calculus is the mathematical framework that allows us to model uncertainty in dynamic systems. 
+    In finance, physics, and engineering, randomness plays a crucial role — asset prices, particle movements, 
+    and biological systems all evolve under uncertainty. Deterministic models fail to capture this randomness, 
+    while stochastic calculus provides the right tools.<br><br>
+
+    A <em>stochastic process</em> is a collection of random variables indexed by time. The most fundamental is 
+    <strong>Brownian motion</strong> (or Wiener process), denoted as \( W_t \), which satisfies:
+    <br>
+    \[
+        W_0 = 0, \quad W_t \sim \mathcal{N}(0, t), \quad W_{t+s} - W_t \sim \mathcal{N}(0, s).
+    \]
+    This process has independent increments and continuous paths, making it the backbone of modern financial 
+    models.<br><br>
+
+    In practical finance, asset prices are often modeled using the <strong>Geometric Brownian Motion (GBM)</strong>:
+    <br>
+    \[
+        dS_t = \mu S_t \, dt + \sigma S_t \, dW_t,
+    \]
+    where \( \mu \) is the drift (expected return) and \( \sigma \) is the volatility.  
+    The solution is:
+    \[
+        S_t = S_0 \exp \left( \left(\mu - \tfrac{1}{2}\sigma^2\right)t + \sigma W_t \right).
+    \]<br><br>
+
+    From a numerical perspective, this SDE cannot be solved analytically for all models, so we approximate using 
+    schemes like <strong>Euler–Maruyama</strong>:
+    <br>
+    \[
+        S_{t+\Delta t} \approx S_t + \mu S_t \Delta t + \sigma S_t \sqrt{\Delta t} \, Z,
+    \]
+    where \( Z \sim \mathcal{N}(0,1) \).<br><br>
+
+    In C++, we can encapsulate this simulation in an OOP-style class:<br><br>
+
+    <pre><code class="language-cpp">
+class GeometricBrownianMotion {
+private:
+    double mu, sigma, S0;
+public:
+    GeometricBrownianMotion(double mu_, double sigma_, double S0_) 
+        : mu(mu_), sigma(sigma_), S0(S0_) {}
+
+    double step(double S, double dt) {
+        double Z = NormalRandom(); // assume helper for N(0,1)
+        return S + mu * S * dt + sigma * S * sqrt(dt) * Z;
+    }
+};
+    </code></pre><br>
+
+    Later, we extend this numerical machinery to derivative pricing. For example, the famous 
+    <strong>Black–Scholes model</strong> prices a European option as:
+    <br>
+    \[
+        C(S,t) = S \Phi(d_1) - K e^{-r(T-t)} \Phi(d_2),
+    \]
+    where
+    \[
+        d_{1,2} = \frac{\ln(S/K) + \left(r \pm \tfrac{1}{2}\sigma^2\right)(T-t)}{\sigma \sqrt{T-t}}.
+    \]
+    Instead of writing a function from scratch, we would design an object-oriented abstraction:<br><br>
+
+    <pre><code class="language-cpp">
+class BlackScholes {
+private:
+    double r, sigma;
+public:
+    BlackScholes(double r_, double sigma_) : r(r_), sigma(sigma_) {}
+
+    double priceOption(double S, double K, double T) {
+        // Implementation uses d1, d2, and cumulative normal
+        return BlackScholesFormula(S, K, T, r, sigma);
+    }
+};
+    </code></pre><br>
+
+    This approach sets the stage for building a complete <em>stochastic library</em>, where processes, 
+    discretization schemes, and pricing algorithms interact in a modular, extensible way. 
+    The numerical perspective emphasizes approximation and simulation, while the C++ OOP perspective 
+    ensures efficiency and clarity.
+</p>
+<p id="ch1-2">
+    <strong>Deterministic vs. Stochastic Models</strong><br><br>
+    A <em>deterministic model</em> produces the same outcome given the same initial conditions. 
+    For example, the ordinary differential equation (ODE):  
+    \[
+        \frac{dx}{dt} = ax, \quad x(0) = x_0,
+    \]
+    has the unique solution:
+    \[
+        x(t) = x_0 e^{at}.
+    \]
+    There is no randomness: once \( x_0 \) and \( a \) are known, the entire path is determined.<br><br>
+
+    By contrast, a <em>stochastic model</em> incorporates randomness. The analogous stochastic differential equation (SDE) is:
+    \[
+        dX_t = aX_t \, dt + \sigma X_t \, dW_t,
+    \]
+    where \( W_t \) is Brownian motion. Even with the same initial value \( X_0 \), each simulation produces a different trajectory.<br><br>
+
+    In C++, we capture this difference by building distinct model classes:<br><br>
+
+    <pre><code class="language-cpp">
+// Deterministic exponential growth
+class DeterministicModel {
+private:
+    double a, x0;
+public:
+    DeterministicModel(double a_, double x0_) : a(a_), x0(x0_) {}
+
+    double solve(double t) {
+        return x0 * exp(a * t);
+    }
+};
+
+// Stochastic exponential growth (Euler–Maruyama)
+class StochasticModel {
+private:
+    double a, sigma, x0;
+public:
+    StochasticModel(double a_, double sigma_, double x0_) 
+        : a(a_), sigma(sigma_), x0(x0_) {}
+
+    double step(double X, double dt) {
+        double Z = NormalRandom(); // ~ N(0,1)
+        return X + a * X * dt + sigma * X * sqrt(dt) * Z;
+    }
+};
+    </code></pre><br>
+
+    The deterministic model provides certainty, while the stochastic model produces a distribution of possible outcomes, 
+    which is essential in finance and risk management.
+</p>
+
+<p id="ch1-3">
+    <strong>C++ for Quantitative Finance</strong><br><br>
+    C++ is a natural choice for quantitative finance because of its <em>performance, flexibility, and modularity</em>. 
+    Pricing complex derivatives or simulating millions of Monte Carlo paths requires efficiency that higher-level 
+    languages often cannot match.<br><br>
+
+    Key strengths of C++ for finance include:<br>
+    • Object-oriented design (encapsulating models, instruments, solvers).<br>
+    • Access to numerical libraries (e.g., <code>Boost</code>, <code>Eigen</code>).<br>
+    • Control over memory and performance-critical code.<br><br>
+
+    A professional C++ quantitative library structures models as reusable components. For instance, a Black–Scholes 
+    option pricer can be written as:<br><br>
+
+    <pre><code class="language-cpp">
+class BlackScholesPricer {
+private:
+    double r, sigma;
+public:
+    BlackScholesPricer(double r_, double sigma_) : r(r_), sigma(sigma_) {}
+
+    double callPrice(double S, double K, double T) {
+        double d1 = (log(S/K) + (r + 0.5 * sigma * sigma) * T) / (sigma * sqrt(T));
+        double d2 = d1 - sigma * sqrt(T);
+        return S * NormalCDF(d1) - K * exp(-r * T) * NormalCDF(d2);
+    }
+};
+    </code></pre><br>
+
+    By encapsulating parameters (\( r, \sigma \)) and exposing clear methods (<code>callPrice</code>), 
+    we achieve a professional, extensible design.  
+    This OOP approach allows seamless integration with other models, Monte Carlo engines, or risk management systems.
+</p>
+<p id="ch2">
+    <strong>2. Probability Theory Refresher</strong><br><br>
+    Probability theory is the backbone of quantitative finance. Pricing models, risk management systems, and 
+    stochastic simulations all rely on the language of probability. At its core, probability theory provides a 
+    framework to quantify <em>uncertainty</em>. For any random experiment, we define:<br><br>
+
+    • A <em>sample space</em> \( \Omega \), containing all possible outcomes.<br>
+    • An <em>event</em> \( A \subseteq \Omega \).<br>
+    • A <em>probability measure</em> \( P \), assigning each event a value in \([0,1]\).<br><br>
+
+    The axioms of probability, introduced by Kolmogorov, state:<br>
+    \[
+        P(\Omega) = 1, \quad P(A) \geq 0, \quad 
+        P\left( \bigcup_{i=1}^\infty A_i \right) = \sum_{i=1}^\infty P(A_i) \quad 
+        \text{for disjoint } A_i.
+    \]
+    These form the foundation for all probabilistic modeling.
+</p>
+
+<p id="ch2-1">
+    <strong>Random Variables and Distributions</strong><br><br>
+    A <em>random variable</em> (RV) is a function from the sample space \( \Omega \) to the real line. Formally:<br>
+    \[
+        X: \Omega \to \mathbb{R}.
+    \]
+    For example, the daily return of a stock can be modeled as a random variable \( R \).<br><br>
+
+    Every random variable is characterized by a <em>distribution</em> — a rule describing how probabilities are 
+    assigned to ranges of values.<br><br>
+
+    • The <em>probability density function (PDF)</em> \( f(x) \) satisfies:<br>
+    \[
+        P(a \leq X \leq b) = \int_a^b f(x) \, dx, \quad f(x) \geq 0, \quad \int_{-\infty}^{\infty} f(x) dx = 1.
+    \]
+    • The <em>cumulative distribution function (CDF)</em> is:<br>
+    \[
+        F(x) = P(X \leq x) = \int_{-\infty}^x f(u) \, du.
+    \]
+    • The <em>expected value</em> (mean) and <em>variance</em> are:<br>
+    \[
+        \mathbb{E}[X] = \int_{-\infty}^{\infty} x f(x) \, dx, \quad
+        \mathrm{Var}(X) = \int_{-\infty}^{\infty} (x - \mathbb{E}[X])^2 f(x) \, dx.
+    \]
+    These moments summarize the center and spread of the distribution.<br><br>
+
+    In C++, we can build a class for generic random variables:<br><br>
+
+    <pre><code class="language-cpp">
+#include &lt;functional&gt;
+
+class RandomVariable {
+private:
+    std::function&lt;double(double)&gt; pdf;
+public:
+    RandomVariable(std::function&lt;double(double)&gt; pdf_) : pdf(pdf_) {}
+
+    double density(double x) const {
+        return pdf(x);
+    }
+};
+    </code></pre><br>
+    This abstraction allows us to define specific distributions (Gaussian, Uniform, etc.) simply by supplying 
+    their PDF formulas.
+</p>
+
+<p id="ch2-2">
+    <strong>Gaussian Distribution</strong><br><br>
+    The most important distribution in finance and physics is the <em>Gaussian (Normal) distribution</em>. 
+    Its PDF is:<br>
+    \[
+        f(x; \mu, \sigma) = \frac{1}{\sigma \sqrt{2\pi}} 
+        \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),
+    \]
+    where \( \mu \) is the mean and \( \sigma^2 \) the variance.<br><br>
+
+    Key properties:<br>
+    • Symmetric about \( \mu \).<br>
+    • Determined fully by two parameters (\( \mu, \sigma^2 \)).<br>
+    • Central to the Central Limit Theorem (CLT).<br><br>
+
+    The <em>CDF</em> of the Gaussian is:<br>
+    \[
+        F(x; \mu, \sigma) = \frac{1}{2}\left[1 + \mathrm{erf}\left( \frac{x-\mu}{\sigma \sqrt{2}} \right)\right],
+    \]
+    where \( \mathrm{erf} \) is the error function.<br><br>
+
+    In C++, we can encapsulate this distribution as:<br><br>
+
+    <pre><code class="language-cpp">
+#include &lt;cmath&gt;
+
+class Gaussian {
+private:
+    double mu, sigma;
+public:
+    Gaussian(double mu_, double sigma_) : mu(mu_), sigma(sigma_) {}
+
+    double pdf(double x) const {
+        double z = (x - mu) / sigma;
+        return (1.0 / (sigma * sqrt(2 * M_PI))) * exp(-0.5 * z * z);
+    }
+
+    double cdf(double x) const {
+        double z = (x - mu) / (sigma * sqrt(2));
+        return 0.5 * (1 + erf(z));
+    }
+};
+    </code></pre><br>
+
+    For simulations, we also need to <em>generate Gaussian random numbers</em>. The Box–Muller transform provides:<br>
+    \[
+        Z = \sqrt{-2 \ln U_1} \cos(2\pi U_2), \quad 
+        Z \sim N(0,1),
+    \]
+    where \( U_1, U_2 \sim \text{Uniform}(0,1) \).<br><br>
+
+    Implementation:<br><br>
+
+    <pre><code class="language-cpp">
+#include &lt;random&gt;
+
+class GaussianRNG {
+private:
+    std::mt19937 gen;
+    std::normal_distribution&lt;double&gt; dist;
+public:
+    GaussianRNG(double mu, double sigma) 
+        : gen(std::random_device{}()), dist(mu, sigma) {}
+
+    double sample() {
+        return dist(gen);
+    }
+};
+    </code></pre><br>
+
+    Thus, Gaussian distributions are not only analytically elegant but also computationally efficient in C++. 
+    They form the basis of option pricing (e.g., Black–Scholes), Monte Carlo simulations, and risk metrics such as VaR.
+</p>
+<p id="ch2-3">
+    <strong>Conditional Expectation</strong><br><br>
+    In probability theory, the <em>conditional expectation</em> represents the expected value of a random variable 
+    given that another event or random variable is known. It refines our predictions by incorporating partial 
+    information.<br><br>
+
+    **Definition (Discrete Case):** For a discrete random variable \( X \) and event \( A \) with \( P(A) &gt; 0 \):<br>
+    \[
+        \mathbb{E}[X \mid A] = \frac{\sum_{x} x \, P(X=x, A)}{P(A)}.
+    \]<br><br>
+
+    **Definition (General Case):** For two random variables \( X, Y \):<br>
+    \[
+        \mathbb{E}[X \mid Y=y] = \int_{-\infty}^{\infty} x \, f_{X \mid Y}(x \mid y) \, dx,
+    \]
+    where \( f_{X \mid Y} \) is the conditional density of \( X \) given \( Y=y \).<br><br>
+
+    In words, we are averaging \( X \) not globally, but only with respect to the "worlds" in which \( Y=y \).<br><br>
+
+    **Example:** Suppose asset returns \( R \) are normally distributed: \( R \sim N(\mu, \sigma^2) \). 
+    Given information that the market state variable \( S \) takes value \( s \), the conditional expectation 
+    \( \mathbb{E}[R \mid S=s] \) may shift the mean to reflect new information.<br><br>
+
+    ---
+    **Key Properties:**<br>
+    1. Linearity: \( \mathbb{E}[aX + bY \mid Z] = a\mathbb{E}[X \mid Z] + b\mathbb{E}[Y \mid Z] \).<br>
+    2. Law of Iterated Expectations: 
+    \[
+        \mathbb{E}[X] = \mathbb{E}[\mathbb{E}[X \mid Y]].
+    \]
+    3. Tower Property: conditioning can be done step by step.<br><br>
+
+    ---
+    **C++ Implementation (Conditional Expectation Class):**<br><br>
+
+    <pre><code class="language-cpp">
+#include &lt;functional&gt;
+#include &lt;vector&gt;
+#include &lt;numeric&gt;
+
+class ConditionalExpectation {
+private:
+    std::function&lt;double(double)&gt; pdfXgivenY; // f_{X|Y}(x|y)
+public:
+    ConditionalExpectation(std::function&lt;double(double)&gt; pdf_)
+        : pdfXgivenY(pdf_) {}
+
+    // Numerical approximation of E[X|Y=y]
+    double givenY(double y, double xmin, double xmax, int steps=10000) {
+        double dx = (xmax - xmin) / steps;
+        double sum = 0.0;
+        for (int i = 0; i &lt; steps; i++) {
+            double x = xmin + i * dx;
+            sum += x * pdfXgivenY(x) * dx;
+        }
+        return sum;
+    }
+};
+    </code></pre><br>
+
+    ---
+    **Numerical Example:** Suppose \( X \mid Y=y \sim N(y, 1) \). Then:<br>
+    \[
+        \mathbb{E}[X \mid Y=y] = y.
+    \]
+    Implementation:<br><br>
+
+    <pre><code class="language-cpp">
+#include &lt;cmath&gt;
+
+class GaussianConditional {
+private:
+    double y;     // mean depends on Y
+    double sigma; // fixed variance
+public:
+    GaussianConditional(double y_, double sigma_=1.0) 
+        : y(y_), sigma(sigma_) {}
+
+    double pdf(double x) const {
+        double z = (x - y) / sigma;
+        return (1.0 / (sigma * sqrt(2 * M_PI))) * exp(-0.5 * z * z);
+    }
+
+    double expectedValue() const {
+        return y; // property of Gaussian
+    }
+};
+    </code></pre><br>
+
+    ---
+    Conditional expectation thus provides the mathematical bridge between new information and adjusted predictions. 
+    In finance, it underlies **Bayesian updating**, **filtering (e.g., Kalman filter)**, and **risk-neutral pricing**.
+</p>
+<p id="ch3-1">
+    <strong>Brownian Motion</strong><br><br>
+    Brownian motion (or Wiener process) \( W_t \) is the fundamental building block of stochastic calculus.<br><br>
+
+    **Definition:** A stochastic process \( \{W_t : t \geq 0\} \) is a Brownian motion if:<br>
+    1. \( W_0 = 0 \).<br>
+    2. Independent increments: \( W_{t+s} - W_t \) is independent of the past.<br>
+    3. Stationary increments: \( W_{t+s} - W_t \sim N(0, s) \).<br>
+    4. Continuous paths almost surely.<br><br>
+
+    Key properties:<br>
+    - \( \mathbb{E}[W_t] = 0 \), \( \text{Var}(W_t) = t \).<br>
+    - For \( 0 \leq s \leq t \), covariance: \( \mathbb{E}[W_s W_t] = s \).<br><br>
+
+    **C++ Simulation (Euler steps):**<br><br>
+    <pre><code class="language-cpp">
+#include &lt;random&gt;
+#include &lt;vector&gt;
+
+class BrownianMotion {
+private:
+    double T; int steps;
+    std::mt19937 gen;
+    std::normal_distribution&lt;&gt; dist;
+public:
+    BrownianMotion(double T_, int steps_)
+        : T(T_), steps(steps_), gen(std::random_device{}()), dist(0.0, 1.0) {}
+
+    std::vector&lt;double&gt; simulate() {
+        double dt = T / steps;
+        std::vector&lt;double&gt; path(steps+1, 0.0);
+        for (int i = 1; i &lt;= steps; i++) {
+            double dW = sqrt(dt) * dist(gen);
+            path[i] = path[i-1] + dW;
+        }
+        return path;
+    }
+};
+    </code></pre><br>
+</p>
+
+<p id="ch3-2">
+    <strong>Martingales</strong><br><br>
+    A martingale is a stochastic process that represents a “fair game”.<br><br>
+
+    **Definition:** A process \( \{M_t\} \) is a martingale with respect to a filtration \( \mathcal{F}_t \) if:<br>
+    1. \( \mathbb{E}[|M_t|] &lt; \infty \).<br>
+    2. \( \mathbb{E}[M_{t+s} \mid \mathcal{F}_t] = M_t \).<br><br>
+
+    Intuition: the best predictor of tomorrow’s value is today’s value, given the information available.<br><br>
+
+    Example:<br>
+    - Brownian motion \( W_t \) is a martingale.<br>
+    - Discounted stock price under risk-neutral measure is also a martingale:<br>
+    \[
+        \tilde{S}_t = e^{-rt} S_t.
+    \]<br><br>
+
+    **C++ Martingale Checker (Monte Carlo):**<br><br>
+    <pre><code class="language-cpp">
+class MartingaleTest {
+public:
+    static bool check(const std::vector&lt;double&gt;& path, double tol = 0.01) {
+        // Compare expectation at midpoint vs final
+        double avgMid = 0.0, avgEnd = 0.0;
+        int N = path.size();
+        for (int i = 0; i &lt; N/2; i++) avgMid += path[i];
+        for (int i = N/2; i &lt; N; i++) avgEnd += path[i];
+        avgMid /= (N/2); avgEnd /= (N/2);
+        return std::abs(avgMid - avgEnd) &lt; tol;
+    }
+};
+    </code></pre><br>
+</p>
+
+<p id="ch3-3">
+    <strong>Quadratic Variation</strong><br><br>
+    In classical calculus, smooth functions have zero quadratic variation. But Brownian motion is not smooth, 
+    and its quadratic variation is central to Itô calculus.<br><br>
+
+    **Definition:** The quadratic variation of a process \( X_t \) is:<br>
+    \[
+        [X]_t = \lim_{\| \Pi \| \to 0} \sum_{i} (X_{t_{i+1}} - X_{t_i})^2,
+    \]
+    where \( \Pi \) is a partition of \([0,t]\).<br><br>
+
+    For Brownian motion:<br>
+    \[
+        [W]_t = t.
+    \]<br><br>
+
+    **Key Idea:** The quadratic variation of \( W_t \) grows linearly with time, which justifies the 
+    Itô formula:<br>
+    \[
+        df(W_t) = f'(W_t) dW_t + \tfrac{1}{2} f''(W_t) dt.
+    \]<br><br>
+
+    **C++ Approximation:**<br><br>
+    <pre><code class="language-cpp">
+class QuadraticVariation {
+public:
+    static double compute(const std::vector&lt;double&gt;& path) {
+        double sum = 0.0;
+        for (size_t i = 1; i &lt; path.size(); i++) {
+            double dX = path[i] - path[i-1];
+            sum += dX * dX;
+        }
+        return sum;
+    }
+};
+    </code></pre><br>
+
+    **Example:** If we simulate Brownian motion over \([0,1]\) with fine discretization, the quadratic variation 
+    computed numerically converges to \( 1 \).<br><br>
+</p>
+<p id="ch4-1">
+    <strong>Itô Integral</strong><br><br>
+    In deterministic calculus, we define the Riemann integral 
+    \(\int_0^T f(t)\, dt\). For stochastic calculus, we need a new object: 
+    the <em>Itô integral</em>.<br><br>
+
+    **Definition:** Given an adapted process \( X_t \), the Itô integral with respect to Brownian motion \( W_t \) is:
+    \[
+        I_T = \int_0^T X_t \, dW_t,
+    \]
+    defined as the limit of Riemann sums:
+    \[
+        I_T = \lim_{\|\Pi\| \to 0} \sum_{i=0}^{n-1} X_{t_i} (W_{t_{i+1}} - W_{t_i}).
+    \]<br><br>
+
+    Key properties:<br>
+    • Linearity.<br>
+    • \( \mathbb{E}\left[\int_0^T X_t dW_t\right] = 0 \).<br>
+    • Isometry:
+    \[
+        \mathbb{E}\left[ \left( \int_0^T X_t dW_t \right)^2 \right] 
+        = \mathbb{E}\left[ \int_0^T X_t^2 \, dt \right].
+    \]<br><br>
+
+    **C++ Approximation (Euler–Maruyama style):**<br><br>
+    <pre><code class="language-cpp">
+class ItoIntegral {
+public:
+    template &lt;typename Func&gt;
+    static double compute(Func X, double T, int steps) {
+        double dt = T / steps;
+        std::mt19937 gen(std::random_device{}());
+        std::normal_distribution&lt;&gt; dist(0.0, 1.0);
+
+        double sum = 0.0, W = 0.0;
+        for (int i = 0; i &lt; steps; i++) {
+            double dW = sqrt(dt) * dist(gen);
+            sum += X(i*dt, W) * dW;
+            W += dW;
+        }
+        return sum;
+    }
+};
+    </code></pre><br>
+</p>
+
+<p id="ch4-2">
+    <strong>Itô’s Lemma</strong><br><br>
+    Itô’s Lemma is the stochastic analogue of the chain rule.  
+    If \( X_t \) satisfies
+    \[
+        dX_t = \mu(X_t,t)\, dt + \sigma(X_t,t)\, dW_t,
+    \]
+    and \( f(x,t) \) is twice differentiable in \( x \), once in \( t \), then:
+    \[
+        df(X_t, t) = 
+        \left( \frac{\partial f}{\partial t} 
+             + \mu \frac{\partial f}{\partial x} 
+             + \tfrac{1}{2} \sigma^2 \frac{\partial^2 f}{\partial x^2} \right) dt 
+        + \sigma \frac{\partial f}{\partial x} dW_t.
+    \]<br><br>
+
+    **Example:** If \( X_t = W_t \) and \( f(x) = x^2 \), then:
+    \[
+        df(W_t^2) = 2W_t \, dW_t + dt.
+    \]<br><br>
+
+    **C++ Application Example:**<br><br>
+    <pre><code class="language-cpp">
+class ItoLemmaExample {
+public:
+    static double simulate(double T, int steps) {
+        double dt = T / steps;
+        std::mt19937 gen(std::random_device{}());
+        std::normal_distribution&lt;&gt; dist(0.0, 1.0);
+
+        double W = 0.0, f = 0.0;
+        for (int i = 0; i &lt; steps; i++) {
+            double dW = sqrt(dt) * dist(gen);
+            f += 2 * W * dW + dt; // Ito’s Lemma for f(W) = W^2
+            W += dW;
+        }
+        return f;
+    }
+};
+    </code></pre><br>
+</p>
+
+<p id="ch4-3">
+    <strong>Stochastic Differential Equations (SDEs)</strong><br><br>
+    A stochastic differential equation generalizes ODEs by adding a noise term:<br>
+    \[
+        dX_t = \mu(X_t,t) \, dt + \sigma(X_t,t) \, dW_t.
+    \]<br><br>
+
+    • The drift term \( \mu \) drives deterministic growth.<br>
+    • The diffusion term \( \sigma \) injects randomness via Brownian increments.<br><br>
+
+    **Numerical Solution (Euler–Maruyama Method):**<br>
+    \[
+        X_{t+\Delta t} \approx X_t + \mu(X_t,t)\Delta t + \sigma(X_t,t)\sqrt{\Delta t}\, Z,
+    \]
+    where \( Z \sim N(0,1) \).<br><br>
+
+    **C++ Implementation (General SDE Solver):**<br><br>
+    <pre><code class="language-cpp">
+class SDE {
+private:
+    std::function&lt;double(double,double)&gt; mu;
+    std::function&lt;double(double,double)&gt; sigma;
+public:
+    SDE(std::function&lt;double(double,double)&gt; mu_,
+        std::function&lt;double(double,double)&gt; sigma_)
+        : mu(mu_), sigma(sigma_) {}
+
+    std::vector&lt;double&gt; simulate(double X0, double T, int steps) {
+        double dt = T / steps;
+        std::vector&lt;double&gt; path(steps+1, X0);
+
+        std::mt19937 gen(std::random_device{}());
+        std::normal_distribution&lt;&gt; dist(0.0, 1.0);
+
+        for (int i = 0; i &lt; steps; i++) {
+            double t = i * dt;
+            double dW = sqrt(dt) * dist(gen);
+            path[i+1] = path[i] + mu(path[i], t)*dt + sigma(path[i], t)*dW;
+        }
+        return path;
+    }
+};
+    </code></pre><br>
+
+    ---
+    **Example (Geometric Brownian Motion):**
+    \[
+        dS_t = \mu S_t dt + \sigma S_t dW_t,
+    \]
+    widely used to model stock prices in the Black–Scholes framework.<br><br>
+</p>
+<p>
+We start with the assumption that stock prices follow a <b>multiplicative random walk</b>.  
+Let \( S_t \) be the stock price at time \( t \). The relative change in stock price over a small interval \( dt \) is modeled as:  
+
+\[
+\frac{dS_t}{S_t} = \mu dt + \sigma dW_t
+\]
+
+where:  
+- \( \mu \) = drift (expected return),  
+- \( \sigma \) = volatility,  
+- \( W_t \) = standard Brownian motion.  
+
+Multiplying both sides by \( S_t \):  
+
+\[
+dS_t = \mu S_t \, dt + \sigma S_t \, dW_t
+\]
+
+This is the **Geometric Brownian Motion** (GBM) equation, the backbone of the Black–Scholes model.  
+
+<b>Numerical Approximation:</b>  
+To simulate \( S_t \), we use the <i>Euler–Maruyama scheme</i>:  
+
+\[
+S_{t+\Delta t} = S_t \cdot \exp\Big( (\mu - \tfrac{1}{2}\sigma^2)\Delta t + \sigma \sqrt{\Delta t} Z \Big)
+\]
+
+where \( Z \sim \mathcal{N}(0,1) \).  
+</p>
+
+<pre><code language="language-cpp">
+#include &lt;iostream&gt;
+#include &lt;random&gt;
+#include &lt;vector&gt;
+#include &lt;cmath&gt;
+
+class GeometricBrownianMotion {
+private:
+    double mu, sigma, S0, T;
+    int steps;
+    std::mt19937 gen;
+    std::normal_distribution&lt;&gt; dist;
+
+public:
+    GeometricBrownianMotion(double mu_, double sigma_, double S0_, double T_, int steps_)
+        : mu(mu_), sigma(sigma_), S0(S0_), T(T_), steps(steps_), gen(std::random_device{}()), dist(0.0, 1.0) {}
+
+    std::vector&lt;double&gt; simulate() {
+        double dt = T / steps;
+        std::vector&lt;double&gt; path(steps + 1);
+        path[0] = S0;
+
+        for (int i = 1; i &lt;= steps; ++i) {
+            double Z = dist(gen);
+            path[i] = path[i - 1] * exp((mu - 0.5 * sigma * sigma) * dt + sigma * sqrt(dt) * Z);
+        }
+        return path;
+    }
+};
+
+int main() {
+    GeometricBrownianMotion gbm(0.05, 0.2, 100.0, 1.0, 252);
+    auto path = gbm.simulate();
+
+    for (size_t i = 0; i &lt; path.size(); ++i) {
+        std::cout &lt;&lt; i &lt;&lt; " " &lt;&lt; path[i] &lt;&lt; std::endl;
+    }
+}
+</code></pre>
+<p>
+<h3>5. Numerical Methods for SDEs</h3>
+
+When solving stochastic differential equations (SDEs) such as  
+
+\[
+dX_t = a(X_t, t) \, dt + b(X_t, t) \, dW_t,
+\]
+
+closed-form solutions are rare. Instead, we use **discretization methods** to approximate the stochastic process.  
+The most widely used methods are the <b>Euler–Maruyama scheme</b> and the <b>Milstein scheme</b>.  
+
+---
+
+<b>5.1 Euler–Maruyama Scheme</b>  
+The Euler–Maruyama method is the stochastic analogue of the Euler method for ODEs. For time step \( \Delta t \):  
+
+\[
+X_{n+1} = X_n + a(X_n, t_n)\Delta t + b(X_n, t_n)\Delta W_n,
+\]
+
+where \( \Delta W_n \sim \mathcal{N}(0, \Delta t) \).  
+
+This scheme is **first-order accurate in the weak sense**, but only **0.5-order accurate in the strong sense**.
+
+---
+
+<b>5.2 Milstein Scheme</b>  
+The Milstein scheme improves upon Euler–Maruyama by adding a correction term from Ito–Taylor expansion:  
+
+\[
+X_{n+1} = X_n + a(X_n, t_n)\Delta t + b(X_n, t_n)\Delta W_n + \tfrac{1}{2} b(X_n, t_n) b'(X_n, t_n) \Big[ (\Delta W_n)^2 - \Delta t \Big]
+\]
+
+This increases **strong convergence order to 1.0**, making it preferable when pathwise accuracy is important.
+
+---
+
+<b>5.3 Strong vs. Weak Convergence</b>  
+
+- **Strong Convergence**: Approximates the actual path of the SDE. Formally:  
+  \[
+  \mathbb{E}\left[ |X_T - X_T^{approx}| \right] \leq C (\Delta t)^\gamma
+  \]
+  where \( \gamma \) is the strong convergence order.  
+
+- **Weak Convergence**: Approximates the distribution of the solution, not individual paths.  
+  \[
+  |\mathbb{E}[\phi(X_T)] - \mathbb{E}[\phi(X_T^{approx})]| \leq C (\Delta t)^\beta
+  \]
+  for test functions \( \phi \).  
+
+In finance, **weak convergence is often sufficient** for option pricing, but **strong convergence** matters for risk metrics and path-dependent derivatives.
+</p>
+
+<pre><code language="language-cpp">
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;random&gt;
+#include &lt;cmath&gt;
+
+class SDE {
+public:
+    virtual double drift(double x, double t) const = 0;
+    virtual double diffusion(double x, double t) const = 0;
+    virtual ~SDE() {}
+};
+
+class GeometricBrownianMotion : public SDE {
+private:
+    double mu, sigma;
+public:
+    GeometricBrownianMotion(double mu_, double sigma_) : mu(mu_), sigma(sigma_) {}
+    double drift(double x, double t) const override { return mu * x; }
+    double diffusion(double x, double t) const override { return sigma * x; }
+};
+
+// Euler–Maruyama solver
+std::vector&lt;double&gt; eulerMaruyama(const SDE &sde, double X0, double T, int steps) {
+    double dt = T / steps;
+    std::vector&lt;double&gt; path(steps+1);
+    std::mt19937 gen(std::random_device{}());
+    std::normal_distribution&lt;&gt; dist(0.0, 1.0);
+
+    path[0] = X0;
+    for (int i=1; i&lt;=steps; ++i) {
+        double t = (i-1)*dt;
+        double dW = sqrt(dt) * dist(gen);
+        path[i] = path[i-1] + sde.drift(path[i-1], t)*dt + sde.diffusion(path[i-1], t)*dW;
+    }
+    return path;
+}
+
+// Milstein solver
+std::vector&lt;double&gt; milstein(const GeometricBrownianMotion &sde, double X0, double T, int steps) {
+    double dt = T / steps;
+    std::vector&lt;double&gt; path(steps+1);
+    std::mt19937 gen(std::random_device{}());
+    std::normal_distribution&lt;&gt; dist(0.0, 1.0);
+
+    path[0] = X0;
+    for (int i=1; i&lt;=steps; ++i) {
+        double t = (i-1)*dt;
+        double dW = sqrt(dt) * dist(gen);
+        double x = path[i-1];
+        double drift = sde.drift(x, t);
+        double diff = sde.diffusion(x, t);
+        path[i] = x + drift*dt + diff*dW + 0.5*diff* (sde.sigma) * ( (dW*dW) - dt );
+    }
+    return path;
+}
+
+int main() {
+    GeometricBrownianMotion gbm(0.05, 0.2);
+    auto pathEuler = eulerMaruyama(gbm, 100.0, 1.0, 252);
+    auto pathMilstein = milstein(gbm, 100.0, 1.0, 252);
+
+    std::cout &lt;&lt; "Euler-Maruyama Final: " &lt;&lt; pathEuler.back() &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Milstein Final: " &lt;&lt; pathMilstein.back() &lt;&lt; std::endl;
+}
+</code></pre>
+
+<h1>Monte Carlo Methods — Random Numbers, Variance Reduction, Simulating Brownian Paths</h1>
+
+
+
+<p><strong>Contents</strong></p>
+<p>1. Monte Carlo estimator and error (derivation)  
+2. Random number generation in C++ (uniform & normal; Box–Muller)  
+3. Variance reduction techniques: antithetic variates, control variates, importance sampling  
+4. Simulating Brownian paths & Euler–Maruyama for SDEs (derivation + code)  
+5. Worked C++ examples (complete programs)</p>
+
+<p>---</p>
+
+<p><strong>1. Monte Carlo estimator and error</strong></p>
+
+<p>Given a random variable \(X\) and we want \(I=\mathbb{E}[g(X)]\). Draw i.i.d. samples \(X_1,\dots,X_N\). The MC estimator is
+\[\hat{I}_N = \frac{1}{N}\sum_{i=1}^N g(X_i).\]
+By linearity, \(\mathbb{E}[\hat{I}_N]=I\). Variance and standard error:
+\[\mathrm{Var}(\hat{I}_N)=\frac{1}{N}\mathrm{Var}(g(X)),\qquad \mathrm{SE}(\hat{I}_N)=\sqrt{\frac{\mathrm{Var}(g(X))}{N}}.\]
+By the Central Limit Theorem (for finite variance), for large \(N\)
+\[\hat{I}_N \approx N\left(I,\frac{\mathrm{Var}(g(X))}{N}\right)\quad\text{(approx Gaussian).}\]
+Hence error decays like \(O(N^{-1/2})\) regardless of dimension (curse of dimensionality aside).</p>
+
+<p><strong>Derivation of variance formula</strong> (short):
+\[\mathrm{Var}\Big(\frac{1}{N}\sum g(X_i)\Big) = \frac{1}{N^2}\sum_{i=1}^N\mathrm{Var}(g(X_i)) = \frac{1}{N^2}\cdot N\mathrm{Var}(g(X)) = \frac{1}{N}\mathrm{Var}(g(X)).\]</p>
+
+<p>---</p>
+
+<p><strong>2. Random number generation in C++</strong></p>
+
+<p>Use the standard library: `std::mt19937` (Mersenne Twister) as RNG engine. For uniform \(U(0,1)\) use `std::uniform_real_distribution<double>(0.0,1.0)`.</p>
+
+<p><strong>Sampling a standard normal: Box–Muller (polar form)</strong></p>
+
+<p>Box–Muller maps two independent uniform \(U_1,U_2\sim\mathrm{Unif}(0,1)\) to two independent standard normals \(Z_1,Z_2\):
+\[Z_1 = \sqrt{-2\ln U_1}\cos(2\pi U_2),\quad Z_2 = \sqrt{-2\ln U_1}\sin(2\pi U_2).\]
+Derivation (sketch): start from polar form of 2D Gaussian: if \(Z_1,Z_2\) independent normals, then radius \(R=\sqrt{Z_1^2+Z_2^2}\) has density related to Rayleigh: \(f_R(r) = r e^{-r^2/2}\). Then set \(U_1= e^{-R^2/2}\Rightarrow R=\sqrt{-2\ln U_1}\). Angle \(\Theta\) uniform on \([0,2\pi)\) gives the cosine/sine factors; set \(\Theta=2\pi U_2\).</p>
+
+<p><strong>Code (Box–Muller)</strong></p>
+
+<pre><code>#include &lt;random&gt;
+#include &lt;cmath&gt;
+
+// Generate a standard normal using Box-Muller (returns one sample)
+double box_muller(std::mt19937 &rng) {
+    static std::uniform_real_distribution&lt;double&gt; unif(0.0, 1.0);
+    double u1 = unif(rng);
+    double u2 = unif(rng);
+    double r = std::sqrt(-2.0 * std::log(u1));
+    return r * std::cos(2.0 * M_PI * u2);
+}
+</code></pre>
+
+<p>Alternatively, use `std::normal_distribution<double> nd(0.0,1.0); nd(rng);` which is well-optimized.</p>
+
+<p>---</p>
+
+<p><strong>3. Variance reduction techniques</strong></p>
+
+<p><em>A) Antithetic variates.</em> If we estimate \(I=\mathbb{E}[g(U)]\) where \(U\sim\mathrm{Unif}(0,1)^d\), draw pairs \(U\) and \(1-U\). The antithetic estimator is
+\[\hat{I}_{ant} = \frac{1}{2M}\sum_{i=1}^M \big( g(U^{(i)}) + g(1-U^{(i)}) \big).\]
+Variance reduces when \(g(U)\) and \(g(1-U)\) are negatively correlated. Proof: variance of averaged pair is
+\[\mathrm{Var}\Big(\frac{g(U)+g(1-U)}{2}\Big)=\frac{1}{4}\big(\mathrm{Var}(g(U))+\mathrm{Var}(g(1-U))+2\mathrm{Cov}(g(U),g(1-U))\big).\]
+If covariance is negative, variance decreases.</p>
+
+<p><em>B) Control variates.</em> Suppose \(Y\) is correlated with \(g(X)\) and \(\mathbb{E}[Y]\) known. Form
+\[\hat{I}_{cv} = \hat{I} - \beta(\hat{\mu}_Y - \mathbb{E}[Y]),\]
+where \(\hat{I} = \frac{1}{N}\sum g(X_i)\) and \(\hat{\mu}_Y=\frac{1}{N}\sum Y_i\). The optimal \(\beta^* = \frac{\mathrm{Cov}(g(X),Y)}{\mathrm{Var}(Y)}\). With optimal \(\beta\) the variance becomes
+\[\mathrm{Var}(\hat{I}_{cv}) = \mathrm{Var}(\hat{I}) (1-\rho^2_{g,Y}),\]
+where \(\rho_{g,Y}\) is correlation between \(g(X)\) and \(Y\). So larger correlation -> better reduction.</p>
+
+<p><em>C) Importance sampling.</em> Want \(I=\mathbb{E}_p[g(X)] = \int g(x) p(x) dx\). Draw from another density \(q(x)\) (with support containing support of \(p\)) and use weights:
+\[\hat{I}_{IS} = \frac{1}{N}\sum_{i=1}^N g(X_i) w(X_i),\qquad w(x)=\frac{p(x)}{q(x)},\; X_i\sim q.\]
+Choice of \(q\) aims to reduce variance by concentrating samples in regions where \(|g(x)p(x)|\) large. Derivation: unbiased because
+\[\mathbb{E}_q[g(X)w(X)] = \int g(x) w(x) q(x) dx = \int g(x) p(x) dx.\]</p>
+
+<p>Common importance sampling: exponential tilting for Gaussian integrals. If \(X\sim N(0,1)\), to estimate \(\mathbb{E}[h(X)\mathbf{1}_{X>a}]\), shift mean to \(\mu\) to sample more often in tail.</p>
+
+<p>---</p>
+
+<p><strong>4. Simulating Brownian paths & Euler–Maruyama</strong></p>
+
+<p>Brownian motion \(W_t\) has independent increments with \(W_{t+\Delta t}-W_t\sim N(0,\Delta t)\). For time grid \(0=t_0&lt;t_1&lt;\cdots&lt;t_N=T\) with \(\Delta t=T/N\), sample
+\[\Delta W_k = W_{t_{k+1}}-W_{t_k} = \sqrt{\Delta t}\, Z_k,\quad Z_k\sim N(0,1)\text{ i.i.d.}\]
+This constructs a Brownian path via cumulative sum: \(W_{t_k}=\sum_{j=0}^{k-1}\Delta W_j\).</p>
+
+<p><strong>Euler–Maruyama for SDEs</strong>: Consider
+\[dX_t = a(X_t,t)\,dt + b(X_t,t)\,dW_t,\qquad X_0=x_0.\]
+The Euler–Maruyama discretization on grid \(t_k\) is
+\[X_{k+1} = X_k + a(X_k,t_k)\Delta t + b(X_k,t_k)\Delta W_k.\]
+This is derived by approximating the Itô integral and drift over the small interval by their leading terms. Strong order is typically 0.5 (error \(O(\Delta t^{1/2})\) in pathwise sense) and weak order 1 for certain coefficients.</p>
+
+<p><strong>Example: Geometric Brownian Motion (GBM)</strong>
+\[dS_t = \mu S_t dt + \sigma S_t dW_t,\quad S_0>0.\]
+Exact solution:
+\[S_t = S_0 \exp\Big( (\mu - \tfrac{1}{2}\sigma^2)t + \sigma W_t\Big).\]
+Euler–Maruyama discretization (log-EM or EM on S):
+\[S_{k+1} = S_k + \mu S_k \Delta t + \sigma S_k \Delta W_k.\]
+A better discretization for positivity and accuracy is the exact-step using the closed form for increments:
+\[S_{t_{k+1}} = S_{t_k}\exp\Big( (\mu-\tfrac{1}{2}\sigma^2)\Delta t + \sigma\Delta W_k\Big).\]</p>
+
+<p>---</p>
+
+<p><strong>5. Worked C++ examples</strong></p>
+
+<p>The following self-contained example demonstrates:
+<ul>
+<li>Generating RNGs (mt19937 + normal)</li>
+<li>Simulating Brownian path</li>
+<li>Simulating GBM via exact-step</li>
+<li>Monte Carlo estimator for \(\mathbb{E}[f(S_T)]\) for a payoff \(f\) (here use \(f(x)=x\))</li>
+<li>Antithetic variates and simple control variate using \(S_T\) (known mean)</li>
+</ul>
+</p>
+
+<pre><code>#include &lt;iostream&gt;
+#include &lt;random&gt;
+#include &lt;vector&gt;
+#include &lt;cmath&gt;
+
+// Simulate S_T for GBM using exact-step formula
+double simulate_gbm_exact(double S0, double mu, double sigma, double T, std::mt19937 &rng) {
+    std::normal_distribution&lt;double&gt; nd(0.0,1.0);
+    double Z = nd(rng);
+    double WT = std::sqrt(T) * Z; // W_T ~ N(0, T)
+    return S0 * std::exp((mu - 0.5 * sigma * sigma) * T + sigma * WT);
+}
+
+int main(){
+    const unsigned long N = 200000; // number Monte Carlo samples (adjust)
+    const double S0 = 100.0, mu = 0.05, sigma = 0.2, T = 1.0;
+
+    std::random_device rd;
+    std::mt19937 rng(rd());
+    std::normal_distribution&lt;double&gt; nd(0.0,1.0);
+
+    // Plain Monte Carlo: estimate E[S_T]
+    double sum = 0.0;
+    double sum_sq = 0.0;
+    for(unsigned long i=0;i&lt;N;i++){
+        double Z = nd(rng);
+        double ST = S0 * std::exp((mu - 0.5 * sigma * sigma) * T + sigma * std::sqrt(T) * Z);
+        sum += ST;
+        sum_sq += ST*ST;
+    }
+    double est = sum / N;
+    double var = (sum_sq / N - est*est) / N; // variance of estimator
+    std::cout &lt;&lt; "Plain MC E[S_T] = " &lt;&lt; est &lt;&lt; "  SE ~ " &lt;&lt; std::sqrt(var) &lt;&lt; '\n';
+
+    // Antithetic variates
+    double sumA=0.0; double sumA_sq=0.0;
+    for(unsigned long i=0;i&lt;N/2;i++){
+        double z = nd(rng);
+        double st1 = S0 * std::exp((mu - 0.5 * sigma * sigma) * T + sigma * std::sqrt(T) * z);
+        double st2 = S0 * std::exp((mu - 0.5 * sigma * sigma) * T + sigma * std::sqrt(T) * (-z));
+        double avg = 0.5*(st1+st2);
+        sumA += avg; sumA_sq += avg*avg;
+    }
+    double estA = sumA / (N/2);
+    double varA = (sumA_sq / (N/2) - estA*estA) / (N/2);
+    std::cout &lt;&lt; "Antithetic MC E[S_T] = " &lt;&lt; estA &lt;&lt; "  SE ~ " &lt;&lt; std::sqrt(varA) &lt;&lt; '\n';
+
+    // Control variate: use Y = S_T whose expectation is known: E[S_T] = S0 * exp(mu*T)
+    // Here we will estimate E[f(S_T)] where f(x)=x (so trivial), but code shows technique.
+    double known_mean = S0 * std::exp(mu * T);
+    double sum_cv = 0.0, sum_y = 0.0, sum_xy = 0.0, sum_y2 = 0.0;
+    for(unsigned long i=0;i&lt;N;i++){
+        double z = nd(rng);
+        double ST = S0 * std::exp((mu - 0.5 * sigma * sigma) * T + sigma * std::sqrt(T) * z);
+        double g = ST; // estimating E[g] where g(S_T) = S_T
+        double Y = ST; // control is same variable (toy example)
+        sum_cv += g; sum_y += Y; sum_xy += g*Y; sum_y2 += Y*Y;
+    }
+    double Ihat = sum_cv / N;
+    double Ybar = sum_y / N;
+    // estimate optimal beta
+    double cov = (sum_xy / N - (Ihat * Ybar));
+    double varY = (sum_y2 / N - Ybar*Ybar);
+    double beta = cov / varY;
+    double corrected = Ihat - beta * (Ybar - known_mean);
+    std::cout &lt;&lt; "Control variate corrected estimate = " &lt;&lt; corrected &lt;&lt; " (beta=" &lt;&lt; beta &lt;&lt; ')\n';
+
+    return 0;
+}
+</code></pre>
+
+<p><strong>Notes on the control variate toy example:</strong> above we used \(Y=S_T\) and \(g(S_T)=S_T\) so it's circular — used only to demonstrate the formula and coding pattern. In practice pick a control variate strongly correlated with \(g(X)\) whose expectation is known analytically (or cheaply computable). For example, when pricing options under GBM, use the underlying asset terminal value or a linear function of it as control.</p>
+
+<p><strong>Importance sampling (sketch and code idea)</strong> For tail probability estimation \(\mathbb{P}(X>a)\) where \(X\sim N(0,1)\), a shift by \(\theta>0\) (tilting) gives density \(q(x)=\phi(x-\theta)\). Weight is
+\[w(x)=\frac{\phi(x)}{\phi(x-\theta)}=\exp\Big(-\tfrac{1}{2}(x^2-(x-\theta)^2)\Big)=\exp\Big(-\theta x + \tfrac{1}{2}\theta^2\Big).\]
+Then estimate \(\mathbb{P}(X>a)=\mathbb{E}_q[\mathbf{1}_{\{X>a\}}w(X)]\) with samples \(X\sim N(\theta,1)\). Choose \(\theta\) to minimize variance (roughly choose \(\theta\approx a\) for tail beyond \(a\)).</p>
+
+<p><strong>Importance sampling code snippet (shifted normal)</strong></p>
+
+<pre><code>// Example: estimate P(X > a) for X~N(0,1) with importance sampling shift theta
+#include &lt;random&gt;
+#include &lt;cmath&gt;
+
+double estimate_tail_prob_IS(unsigned long N, double a, double theta) {
+    std::random_device rd; std::mt19937 rng(rd());
+    std::normal_distribution&lt;double&gt; nd(theta, 1.0); // sample from N(theta,1)
+    double sum = 0.0;
+    for(unsigned long i=0;i&lt;N;i++){
+        double x = nd(rng);
+        double w = std::exp(-theta * x + 0.5 * theta * theta); // weight
+        if(x > a) sum += w;
+    }
+    return sum / N;
+}
+</code></pre>
+
+<p>---</p>
+
+<p><strong>Final remarks & practical tips</strong></p>
+
+<p>• Use `std::normal_distribution` when possible; it's robust and optimized.  
+• Seed reproducibly (e.g., `std::mt19937 rng(12345);`) for debugging.  
+• When simulating paths, pre-allocate vectors and avoid heavy IO inside loops.  
+• To check convergence, compute batch estimates and confidence intervals using CLT.  
+• For stiff SDEs or higher accuracy, consider Milstein scheme (adds \(\tfrac{1}{2} b b'\) term) or implicit schemes.</p>
+
+<p>If you want, I can also provide: (a) a version of the C++ code that prices a European call option and uses Black–Scholes as control variate; (b) a Milstein implementation; or (c) a version that writes simulated paths to CSV for plotting.</p>
+
+
+
+<h1>Monte Carlo Methods — Random Numbers, Variance Reduction, Simulating Brownian Paths</h1>
+
+<p>Below are concise derivations (MathJax-ready) and practical C++ code examples. All math is written so MathJax will render inside your page. Each mathematical display uses `\[ ... \]` and inline uses `\( ... \)`.</p>
+
+<p><strong>Contents</strong></p>
+<p>1. Monte Carlo estimator and error (derivation)  
+2. Random number generation in C++ (uniform & normal; Box–Muller)  
+3. Variance reduction techniques: antithetic variates, control variates, importance sampling  
+4. Simulating Brownian paths & Euler–Maruyama for SDEs (derivation + code)  
+5. Worked C++ examples (complete programs)</p>
+
+<p>---</p>
+
+<p><strong>1. Monte Carlo estimator and error</strong></p>
+
+<p>Given a random variable \(X\) and we want \(I=\mathbb{E}[g(X)]\). Draw i.i.d. samples \(X_1,\dots,X_N\). The MC estimator is
+\[\hat{I}_N = \frac{1}{N}\sum_{i=1}^N g(X_i).\]
+By linearity, \(\mathbb{E}[\hat{I}_N]=I\). Variance and standard error:
+\[\mathrm{Var}(\hat{I}_N)=\frac{1}{N}\mathrm{Var}(g(X)),\qquad \mathrm{SE}(\hat{I}_N)=\sqrt{\frac{\mathrm{Var}(g(X))}{N}}.\]
+By the Central Limit Theorem (for finite variance), for large \(N\)
+\[\hat{I}_N \approx N\left(I,\frac{\mathrm{Var}(g(X))}{N}\right)\quad\text{(approx Gaussian).}\]
+Hence error decays like \(O(N^{-1/2})\) regardless of dimension (curse of dimensionality aside).</p>
+
+<p><strong>Derivation of variance formula</strong> (short):
+\[\mathrm{Var}\Big(\frac{1}{N}\sum g(X_i)\Big) = \frac{1}{N^2}\sum_{i=1}^N\mathrm{Var}(g(X_i)) = \frac{1}{N^2}\cdot N\mathrm{Var}(g(X)) = \frac{1}{N}\mathrm{Var}(g(X)).\]</p>
+
+<p>---</p>
+
+<p><strong>2. Random number generation in C++</strong></p>
+
+<p>Use the standard library: `std::mt19937` (Mersenne Twister) as RNG engine. For uniform \(U(0,1)\) use `std::uniform_real_distribution<double>(0.0,1.0)`.</p>
+
+<p><strong>Sampling a standard normal: Box–Muller (polar form)</strong></p>
+
+<p>Box–Muller maps two independent uniform \(U_1,U_2\sim\mathrm{Unif}(0,1)\) to two independent standard normals \(Z_1,Z_2\):
+\[Z_1 = \sqrt{-2\ln U_1}\cos(2\pi U_2),\quad Z_2 = \sqrt{-2\ln U_1}\sin(2\pi U_2).\]
+Derivation (sketch): start from polar form of 2D Gaussian: if \(Z_1,Z_2\) independent normals, then radius \(R=\sqrt{Z_1^2+Z_2^2}\) has density related to Rayleigh: \(f_R(r) = r e^{-r^2/2}\). Then set \(U_1= e^{-R^2/2}\Rightarrow R=\sqrt{-2\ln U_1}\). Angle \(\Theta\) uniform on \([0,2\pi)\) gives the cosine/sine factors; set \(\Theta=2\pi U_2\).</p>
+
+<p><strong>Code (Box–Muller)</strong></p>
+
+<pre><code>#include &lt;random&gt;
+#include &lt;cmath&gt;
+
+// Generate a standard normal using Box-Muller (returns one sample)
+double box_muller(std::mt19937 &rng) {
+    static std::uniform_real_distribution&lt;double&gt; unif(0.0, 1.0);
+    double u1 = unif(rng);
+    double u2 = unif(rng);
+    double r = std::sqrt(-2.0 * std::log(u1));
+    return r * std::cos(2.0 * M_PI * u2);
+}
+</code></pre>
+
+<p>Alternatively, use `std::normal_distribution<double> nd(0.0,1.0); nd(rng);` which is well-optimized.</p>
+
+<p>---</p>
+
+<p><strong>3. Variance reduction techniques</strong></p>
+
+<p><em>A) Antithetic variates.</em> If we estimate \(I=\mathbb{E}[g(U)]\) where \(U\sim\mathrm{Unif}(0,1)^d\), draw pairs \(U\) and \(1-U\). The antithetic estimator is
+\[\hat{I}_{ant} = \frac{1}{2M}\sum_{i=1}^M \big( g(U^{(i)}) + g(1-U^{(i)}) \big).\]
+Variance reduces when \(g(U)\) and \(g(1-U)\) are negatively correlated. Proof: variance of averaged pair is
+\[\mathrm{Var}\Big(\frac{g(U)+g(1-U)}{2}\Big)=\frac{1}{4}\big(\mathrm{Var}(g(U))+\mathrm{Var}(g(1-U))+2\mathrm{Cov}(g(U),g(1-U))\big).\]
+If covariance is negative, variance decreases.</p>
+
+<p><em>B) Control variates.</em> Suppose \(Y\) is correlated with \(g(X)\) and \(\mathbb{E}[Y]\) known. Form
+\[\hat{I}_{cv} = \hat{I} - \beta(\hat{\mu}_Y - \mathbb{E}[Y]),\]
+where \(\hat{I} = \frac{1}{N}\sum g(X_i)\) and \(\hat{\mu}_Y=\frac{1}{N}\sum Y_i\). The optimal \(\beta^* = \frac{\mathrm{Cov}(g(X),Y)}{\mathrm{Var}(Y)}\). With optimal \(\beta\) the variance becomes
+\[\mathrm{Var}(\hat{I}_{cv}) = \mathrm{Var}(\hat{I}) (1-\rho^2_{g,Y}),\]
+where \(\rho_{g,Y}\) is correlation between \(g(X)\) and \(Y\). So larger correlation -> better reduction.</p>
+
+<p><em>C) Importance sampling.</em> Want \(I=\mathbb{E}_p[g(X)] = \int g(x) p(x) dx\). Draw from another density \(q(x)\) (with support containing support of \(p\)) and use weights:
+\[\hat{I}_{IS} = \frac{1}{N}\sum_{i=1}^N g(X_i) w(X_i),\qquad w(x)=\frac{p(x)}{q(x)},\; X_i\sim q.\]
+Choice of \(q\) aims to reduce variance by concentrating samples in regions where \(|g(x)p(x)|\) large. Derivation: unbiased because
+\[\mathbb{E}_q[g(X)w(X)] = \int g(x) w(x) q(x) dx = \int g(x) p(x) dx.\]</p>
+
+<p>Common importance sampling: exponential tilting for Gaussian integrals. If \(X\sim N(0,1)\), to estimate \(\mathbb{E}[h(X)\mathbf{1}_{X>a}]\), shift mean to \(\mu\) to sample more often in tail.</p>
+
+<p>---</p>
+
+<p><strong>4. Simulating Brownian paths & Euler–Maruyama</strong></p>
+
+<p>Brownian motion \(W_t\) has independent increments with \(W_{t+\Delta t}-W_t\sim N(0,\Delta t)\). For time grid \(0=t_0&lt;t_1&lt;\cdots&lt;t_N=T\) with \(\Delta t=T/N\), sample
+\[\Delta W_k = W_{t_{k+1}}-W_{t_k} = \sqrt{\Delta t}\, Z_k,\quad Z_k\sim N(0,1)\text{ i.i.d.}\]
+This constructs a Brownian path via cumulative sum: \(W_{t_k}=\sum_{j=0}^{k-1}\Delta W_j\).</p>
+
+<p><strong>Euler–Maruyama for SDEs</strong>: Consider
+\[dX_t = a(X_t,t)\,dt + b(X_t,t)\,dW_t,\qquad X_0=x_0.\]
+The Euler–Maruyama discretization on grid \(t_k\) is
+\[X_{k+1} = X_k + a(X_k,t_k)\Delta t + b(X_k,t_k)\Delta W_k.\]
+This is derived by approximating the Itô integral and drift over the small interval by their leading terms. Strong order is typically 0.5 (error \(O(\Delta t^{1/2})\) in pathwise sense) and weak order 1 for certain coefficients.</p>
+
+<p><strong>Example: Geometric Brownian Motion (GBM)</strong>
+\[dS_t = \mu S_t dt + \sigma S_t dW_t,\quad S_0>0.\]
+Exact solution:
+\[S_t = S_0 \exp\Big( (\mu - \tfrac{1}{2}\sigma^2)t + \sigma W_t\Big).\]
+Euler–Maruyama discretization (log-EM or EM on S):
+\[S_{k+1} = S_k + \mu S_k \Delta t + \sigma S_k \Delta W_k.\]
+A better discretization for positivity and accuracy is the exact-step using the closed form for increments:
+\[S_{t_{k+1}} = S_{t_k}\exp\Big( (\mu-\tfrac{1}{2}\sigma^2)\Delta t + \sigma\Delta W_k\Big).\]</p>
+
+<p>---</p>
+
+<p><strong>5. Worked C++ examples</strong></p>
+
+<p>The following self-contained example demonstrates:
+<ul>
+<li>Generating RNGs (mt19937 + normal)</li>
+<li>Simulating Brownian path</li>
+<li>Simulating GBM via exact-step</li>
+<li>Monte Carlo estimator for \(\mathbb{E}[f(S_T)]\) for a payoff \(f\) (here use \(f(x)=x\))</li>
+<li>Antithetic variates and simple control variate using \(S_T\) (known mean)</li>
+</ul>
+</p>
+
+<pre><code>#include &lt;iostream&gt;
+#include &lt;random&gt;
+#include &lt;vector&gt;
+#include &lt;cmath&gt;
+
+// Simulate S_T for GBM using exact-step formula
+double simulate_gbm_exact(double S0, double mu, double sigma, double T, std::mt19937 &rng) {
+    std::normal_distribution&lt;double&gt; nd(0.0,1.0);
+    double Z = nd(rng);
+    double WT = std::sqrt(T) * Z; // W_T ~ N(0, T)
+    return S0 * std::exp((mu - 0.5 * sigma * sigma) * T + sigma * WT);
+}
+
+int main(){
+    const unsigned long N = 200000; // number Monte Carlo samples (adjust)
+    const double S0 = 100.0, mu = 0.05, sigma = 0.2, T = 1.0;
+
+    std::random_device rd;
+    std::mt19937 rng(rd());
+    std::normal_distribution&lt;double&gt; nd(0.0,1.0);
+
+    // Plain Monte Carlo: estimate E[S_T]
+    double sum = 0.0;
+    double sum_sq = 0.0;
+    for(unsigned long i=0;i&lt;N;i++){
+        double Z = nd(rng);
+        double ST = S0 * std::exp((mu - 0.5 * sigma * sigma) * T + sigma * std::sqrt(T) * Z);
+        sum += ST;
+        sum_sq += ST*ST;
+    }
+    double est = sum / N;
+    double var = (sum_sq / N - est*est) / N; // variance of estimator
+    std::cout &lt;&lt; "Plain MC E[S_T] = " &lt;&lt; est &lt;&lt; "  SE ~ " &lt;&lt; std::sqrt(var) &lt;&lt; '\n';
+
+    // Antithetic variates
+    double sumA=0.0; double sumA_sq=0.0;
+    for(unsigned long i=0;i&lt;N/2;i++){
+        double z = nd(rng);
+        double st1 = S0 * std::exp((mu - 0.5 * sigma * sigma) * T + sigma * std::sqrt(T) * z);
+        double st2 = S0 * std::exp((mu - 0.5 * sigma * sigma) * T + sigma * std::sqrt(T) * (-z));
+        double avg = 0.5*(st1+st2);
+        sumA += avg; sumA_sq += avg*avg;
+    }
+    double estA = sumA / (N/2);
+    double varA = (sumA_sq / (N/2) - estA*estA) / (N/2);
+    std::cout &lt;&lt; "Antithetic MC E[S_T] = " &lt;&lt; estA &lt;&lt; "  SE ~ " &lt;&lt; std::sqrt(varA) &lt;&lt; '\n';
+
+    // Control variate: use Y = S_T whose expectation is known: E[S_T] = S0 * exp(mu*T)
+    // Here we will estimate E[f(S_T)] where f(x)=x (so trivial), but code shows technique.
+    double known_mean = S0 * std::exp(mu * T);
+    double sum_cv = 0.0, sum_y = 0.0, sum_xy = 0.0, sum_y2 = 0.0;
+    for(unsigned long i=0;i&lt;N;i++){
+        double z = nd(rng);
+        double ST = S0 * std::exp((mu - 0.5 * sigma * sigma) * T + sigma * std::sqrt(T) * z);
+        double g = ST; // estimating E[g] where g(S_T) = S_T
+        double Y = ST; // control is same variable (toy example)
+        sum_cv += g; sum_y += Y; sum_xy += g*Y; sum_y2 += Y*Y;
+    }
+    double Ihat = sum_cv / N;
+    double Ybar = sum_y / N;
+    // estimate optimal beta
+    double cov = (sum_xy / N - (Ihat * Ybar));
+    double varY = (sum_y2 / N - Ybar*Ybar);
+    double beta = cov / varY;
+    double corrected = Ihat - beta * (Ybar - known_mean);
+    std::cout &lt;&lt; "Control variate corrected estimate = " &lt;&lt; corrected &lt;&lt; " (beta=" &lt;&lt; beta &lt;&lt; ')\n';
+
+    return 0;
+}
+</code></pre>
+
+<p><strong>Notes on the control variate toy example:</strong> above we used \(Y=S_T\) and \(g(S_T)=S_T\) so it's circular — used only to demonstrate the formula and coding pattern. In practice pick a control variate strongly correlated with \(g(X)\) whose expectation is known analytically (or cheaply computable). For example, when pricing options under GBM, use the underlying asset terminal value or a linear function of it as control.</p>
+
+<p><strong>Importance sampling (sketch and code idea)</strong> For tail probability estimation \(\mathbb{P}(X>a)\) where \(X\sim N(0,1)\), a shift by \(\theta>0\) (tilting) gives density \(q(x)=\phi(x-\theta)\). Weight is
+\[w(x)=\frac{\phi(x)}{\phi(x-\theta)}=\exp\Big(-\tfrac{1}{2}(x^2-(x-\theta)^2)\Big)=\exp\Big(-\theta x + \tfrac{1}{2}\theta^2\Big).\]
+Then estimate \(\mathbb{P}(X>a)=\mathbb{E}_q[\mathbf{1}_{\{X>a\}}w(X)]\) with samples \(X\sim N(\theta,1)\). Choose \(\theta\) to minimize variance (roughly choose \(\theta\approx a\) for tail beyond \(a\)).</p>
+
+<p><strong>Importance sampling code snippet (shifted normal)</strong></p>
+
+<pre><code>// Example: estimate P(X > a) for X~N(0,1) with importance sampling shift theta
+#include &lt;random&gt;
+#include &lt;cmath&gt;
+
+double estimate_tail_prob_IS(unsigned long N, double a, double theta) {
+    std::random_device rd; std::mt19937 rng(rd());
+    std::normal_distribution&lt;double&gt; nd(theta, 1.0); // sample from N(theta,1)
+    double sum = 0.0;
+    for(unsigned long i=0;i&lt;N;i++){
+        double x = nd(rng);
+        double w = std::exp(-theta * x + 0.5 * theta * theta); // weight
+        if(x > a) sum += w;
+    }
+    return sum / N;
+}
+</code></pre>
+
+<p>---</p>
+
+<p><strong>Final remarks & practical tips</strong></p>
+
+<p>• Use `std::normal_distribution` when possible; it's robust and optimized.  
+• Seed reproducibly (e.g., `std::mt19937 rng(12345);`) for debugging.  
+• When simulating paths, pre-allocate vectors and avoid heavy IO inside loops.  
+• To check convergence, compute batch estimates and confidence intervals using CLT.  
+• For stiff SDEs or higher accuracy, consider Milstein scheme (adds \(\tfrac{1}{2} b b'\) term) or implicit schemes.</p>
+
+<p>If you want, I can also provide: (a) a version of the C++ code that prices a European call option and uses Black–Scholes as control variate; (b) a Milstein implementation; or (c) a version that writes simulated paths to CSV for plotting.</p>
+
+<p><strong>6. (Added) — PDE and Stochastic Calculus: Feynman–Kac, SDE–PDE connection, Finite Difference Methods in C++</strong></p>
+
+<p>This section expands the document with MathJax-ready derivations and a practical C++ Finite Difference (Crank–Nicolson) solver for the Black–Scholes PDE. All displayed equations use `\\[ ... \\]` and inline uses `\( ... \)`.</p>
+
+<p><strong>Feynman–Kac formula (statement)</strong></p>
+
+<p>Let \(X_t\) solve the SDE
+\\[
+\,dX_t = b(X_t,t)\,dt + \sigma(X_t,t) \, dW_t, \qquad X_s = x.
+\\]
+For a function \(f(x)\) and source/discount \(c(x,t)\), consider the PDE backward in time for \(u(x,t)\):
+\\[
+\begin{cases}
+-\partial_t u(x,t) = \mathcal{L} u(x,t) - c(x,t) u(x,t) + g(x,t), & t < T, \\
+ u(x,T) = f(x),
+\end{cases}
+\\]
+where \(\mathcal{L}\) is the infinitesimal generator of \(X_t\):
+\\[
+\mathcal{L}u = b(x,t)\partial_x u + \tfrac{1}{2}\sigma^2(x,t)\partial_{xx} u.
+\\]
+Feynman–Kac represents the solution as an expectation:
+\\[
+u(x,t) = \mathbb{E}^{x,t}\Big[ e^{-\int_t^T c(X_s,s)ds} f(X_T) + \int_t^T e^{-\int_t^s c(X_r,r)dr} g(X_s,s) ds \Big],
+\\]
+where \(\mathbb{E}^{x,t}\) denotes expectation conditional on \(X_t = x\).
+
+<p><strong>Derivation sketch</strong></p>
+
+<p>Define the process
+\\[
+M_s = e^{-\int_t^s c(X_r,r)dr} u(X_s,s) + \int_t^s e^{-\int_t^r c(X_q,q)dq} g(X_r,r) dr.
+\\]
+Applying Itô's formula to \(e^{-\int_t^s c} u(X_s,s)\) and using the PDE (plugging \(\partial_t u\) and \(\mathcal{L}u\)) shows that \(M_s\) is a martingale. Taking expectation and using the terminal condition at \(s=T\) yields the Feynman–Kac representation for \(u(x,t)\).
+
+<p><strong>Connection SDE ↔ PDE (Backward Kolmogorov equation)</strong></p>
+
+<p>The backward Kolmogorov PDE for the transition expectation
+\\[
+u(x,t) = \mathbb{E}^{x,t}[f(X_T)]
+\\]
+is
+\\[
+-\partial_t u(x,t) = \mathcal{L} u(x,t), \quad u(x,T)=f(x).
+\\]
+Intuitively, solving the PDE backward gives the conditional expectation of the terminal payoff under the SDE dynamics. Conversely, the forward (Fokker–Planck) equation governs the density \(p(x,t)\) of \(X_t\):
+\\[
+\partial_t p(x,t) = -\partial_x[b(x,t) p] + \tfrac{1}{2}\partial_{xx}[\sigma^2(x,t)p].
+\\]</p>
+
+<p><strong>Example: Black–Scholes PDE</strong></p>
+
+<p>Under risk-neutral measure, the asset price follows GBM
+\\[
+dS_t = r S_t dt + \sigma S_t dW_t,
+\\]
+and the price \(V(S,t)\) of a European payoff \(f(S_T)\) satisfies (backward in time)
+\\[
+-\partial_t V = \tfrac{1}{2}\sigma^2 S^2 \partial_{SS} V + r S \partial_S V - r V,
+\\]
+with terminal condition \(V(S,T)=f(S)\). The Feynman–Kac formula yields the Black–Scholes closed-form when \(f\) is the call payoff.
+
+<p><strong>Finite difference methods (overview)</strong></p>
+
+<p>Discretize spatial variable \(S\) on grid \(S_i = i\Delta S,\; i=0,1,\dots,M\) and time \(t_n = n\Delta t,\; n=0,1,\dots,N\) with \(t_N=T\). Replace derivatives with finite differences.
+
+<p>For Black–Scholes, transform to a PDE of the form
+\\[
+\partial_t u = A(S) \partial_{SS} u + B(S) \partial_S u + C(S) u.
+\\]
+Explicit, implicit and Crank–Nicolson schemes differ in how they treat time-stepping:
+
+<ul>
+<li>Explicit (forward Euler in time): conditional on stability (CFL-like) \(\Delta t\) small enough.</li>
+<li>Implicit (backward Euler): unconditionally stable but requires solving a linear system each time step.</li>
+<li>Crank–Nicolson: trapezoidal rule (average of explicit and implicit) — second-order accurate in time and unconditionally stable for linear problems.</li>
+</ul>
+
+<p><strong>Crank–Nicolson for Black–Scholes (derivation)</strong></p>
+
+<p>Denote \(V_i^n \approx V(S_i, t_n)\). Semi-discrete using central differences in space:
+\\[
+\partial_S V \approx \frac{V_{i+1}^n - V_{i-1}^n}{2\Delta S},\qquad \partial_{SS} V \approx \frac{V_{i+1}^n - 2V_i^n + V_{i-1}^n}{(\Delta S)^2}.
+\\]
+Crank–Nicolson uses
+\\[
+\frac{V_i^{n+1}-V_i^n}{\Delta t} = \tfrac{1}{2} [\mathcal{L}_i^{n+1} V^{n+1} + \mathcal{L}_i^{n} V^{n}],
+\\]
+where \(\mathcal{L}_i^n\) is the spatial difference operator at time level \(n\). Rearranging leads to a tridiagonal linear system at each time step:
+\\[
+\alpha_i V_{i-1}^{n+1} + (1-\beta_i) V_i^{n+1} + \gamma_i V_{i+1}^{n+1} = -\alpha'_i V_{i-1}^n + (1+\beta'_i) V_i^n - \gamma'_i V_{i+1}^n.
+\\]
+Coefficients depend on \(r,\sigma,S_i,\Delta t,\Delta S\); see code for explicit formulas.
+
+<p><strong>C++ implementation: Crank–Nicolson solver for Black–Scholes European option</strong></p>
+
+<p>The code below implements a standard tridiagonal solver (Thomas algorithm) and uses Crank–Nicolson to price a European call. Terminal condition: \(V(S,T)=\max(S-K,0)\). We truncate domain \(S\in[0,S_{max}]\) and apply boundary conditions: \(V(0,t)=0\), \(V(S_{max},t)=S_{max}-K e^{-r(T-t)}\).</p>
+
+<pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;cmath&gt;
+
+// Thomas algorithm for tridiagonal system
+void thomas_solver(const std::vector&lt;double&gt;&amp; a, const std::vector&lt;double&gt;&amp; b, const std::vector&lt;double&gt;&amp; c, std::vector&lt;double&gt;&amp; d) {
+    // a: sub-diagonal (a[0] unused), b: main diag, c: super-diag (c[n-1] unused), d: RHS (modified in-place to solution)
+    int n = b.size();
+    std::vector&lt;double&gt; c_star(n,0.0), d_star(n,0.0);
+    c_star[0] = c[0] / b[0];
+    d_star[0] = d[0] / b[0];
+    for(int i=1;i&lt;n;i++){
+        double m = b[i] - a[i] * c_star[i-1];
+        c_star[i] = (i&lt;n-1) ? c[i] / m : 0.0;
+        d_star[i] = (d[i] - a[i] * d_star[i-1]) / m;
+    }
+    d[n-1] = d_star[n-1];
+    for(int i=n-2;i&gt;=-1;i--) d[i] = d_star[i] - c_star[i] * d[i+1];
+}
+
+int main(){
+    // Parameters
+    double Smax = 400.0; // domain truncation
+    double K = 100.0;    // strike
+    double r = 0.05;
+    double sigma = 0.2;
+    double T = 1.0;
+
+    int M = 400; // spatial steps
+    int N = 400; // time steps
+    double dS = Smax / M;
+    double dt = T / N;
+
+    // grid: S_i = i*dS, i=0..M
+    std::vector&lt;double&gt; S(M+1);
+    for(int i=0;i<=M;i++) S[i] = i * dS;
+
+    // terminal payoff at t = T (time level N)
+    std::vector&lt;double&gt; V_prev(M+1), V_curr(M+1);
+    for(int i=0;i<=M;i++) V_prev[i] = std::max(S[i] - K, 0.0);
+
+    // Time stepping backwards: n = N-1 down to 0
+    // Tridiagonal coefficients (size M-1 for interior nodes i=1..M-1)
+    std::vector&lt;double&gt; a(M-1), b(M-1), c(M-1), rhs(M-1);
+
+    for(int n=N-1;n>=0;n--){
+        double t = n * dt;
+        // build matrices for Crank-Nicolson
+        for(int i=1;i&lt;M;i++){
+            double Si = S[i];
+            double alpha = 0.25 * dt * (sigma*sigma * i*i - r * i);
+            double beta  = -0.5 * dt * (sigma*sigma * i*i + r);
+            double gamma = 0.25 * dt * (sigma*sigma * i*i + r * i);
+            // Left-hand side coefficients (for V^{n+1})
+            a[i-1] = -alpha;
+            b[i-1] = 1.0 - beta;
+            c[i-1] = -gamma;
+            // Right-hand side build from V_prev (which is V^{n+1} in backward iteration)
+            double alpha_p =  alpha; // note signs flip
+            double beta_p  =  -beta;
+            double gamma_p =  gamma;
+            rhs[i-1] = alpha_p * V_prev[i-1] + (1.0 + beta_p) * V_prev[i] + gamma_p * V_prev[i+1];
+        }
+        // Apply boundary conditions to rhs
+        // V(0,t)=0 => affect rhs[0]
+        rhs[0] -= a[0] * 0.0;
+        // V(Smax,t) = Smax - K*exp(-r*(T - t))
+        double V_Smax = Smax - K * std::exp(-r * (T - t));
+        rhs[M-2] -= c[M-2] * V_Smax;
+
+        // Solve tridiagonal for interior nodes
+        thomas_solver(a,b,c,rhs);
+
+        // fill V_curr interior
+        for(int i=1;i&lt;M;i++) V_curr[i] = rhs[i-1];
+        V_curr[0] = 0.0;
+        V_curr[M] = V_Smax;
+
+        // swap for next step
+        V_prev.swap(V_curr);
+    }
+
+    // Interpolate price at S=K (or S0), here S0=K
+    double S0 = K;
+    int idx = int(S0 / dS);
+    double price = V_prev[idx] + (V_prev[idx+1]-V_prev[idx]) * (S0 - S[idx]) / dS;
+    std::cout &lt;&lt; "Option price (Crank-Nicolson) at S0=" &lt;&lt; S0 &lt;&lt; " is " &lt;&lt; price &lt;&lt; '\n';
+
+    return 0;
+}
+</code></pre>
+
+<p><strong>Stability and convergence notes</strong></p>
+
+<p>• Explicit scheme requires \(\Delta t = O((\Delta S)^2)\) (CFL) for stability.  
+• Implicit and Crank–Nicolson are unconditionally stable for linear parabolic PDEs, but accuracy and oscillations (for CN with large \(\Delta t\)) should be monitored.  
+• Grid truncation errors: choose \(S_{max}\) large enough so that payoff at boundary is approximated well (for calls, Smax several times strike).  
+• Use non-uniform grids (e.g., finer near strike) to improve accuracy; the tridiagonal
+<h1>9. Building a Stochastic Process Library</h1>
+
+<p>This document provides a compact, practical design for a C++ header-only stochastic process library implementing:</p>
+<ul>
+<li>Random Number Generators (thread-safe wrappers)</li>
+<li>Brownian motion simulation (paths & bridges)</li>
+<li>General SDE solver (Euler–Maruyama & Milstein)</li>
+</ul>
+
+<p><strong>Design principles</strong></p>
+<p>Keep modules small and focused: <code>rng.hpp</code>, <code>brownian.hpp</code>, <code>sde.hpp</code>. Favor header-only for portability, provide clear unit tests for moments & convergence, and ensure RNG reproducibility with explicit seeding and a fork/derivation API for multithreading.</p>
+
+<p><strong>A) Random Number Generators</strong></p>
+<p>Wrap a high-quality engine (e.g., <code>std::mt19937_64</code>) and common distributions. Expose simple methods and a <code>fork()</code> to produce independent RNGs for threads.</p>
+
+<pre><code>// rng.hpp
+#pragma once
+#include <random>
+
+namespace stochproc {
+
+struct RNG {
+    using engine_t = std::mt19937_64;
+    engine_t eng;
+    std::uniform_real_distribution<double> unif{0.0,1.0};
+    std::normal_distribution<double> stdnorm{0.0,1.0};
+
+    explicit RNG(unsigned long seed = 5489u) : eng(seed) {}
+    void seed(unsigned long s){ eng.seed(s); }
+    double uniform(){ return unif(eng); }
+    double normal(){ return stdnorm(eng); }
+    // fork for independent RNGs (cheap and deterministic)
+    RNG fork(unsigned long salt) const { return RNG(static_cast<unsigned long>(eng() ^ salt)); }
+};
+
+} // namespace stochproc
+</code></pre>
+
+<p><strong>Notes</strong></p>
+<ul>
+<li>For parallel simulations, create thread-local RNGs with <code>base_rng.fork(thread_id)</code> or use <code>std::seed_seq</code> to initialize.</li>
+<li>Prefer deterministic seeding for reproducible experiments.</li>
+</ul>
+
+<p><strong>B) Brownian Motion Simulation</strong></p>
+<p>On a uniform grid \(0=t_0&lt;t_1&lt;\dots&lt;t_N=T\) with step \(\Delta t=T/N\), increments are
+\[\Delta W_k\sim N(0,\Delta t),\quad W_{k+1}=W_k+\Delta W_k.\]
+A Brownian path is obtained by cumulative sums of \(\sqrt{\Delta t}\,Z_k\) with \(Z_k\sim N(0,1)\).</p>
+
+<pre><code>// brownian.hpp
+#pragma once
+#include "rng.hpp"
+#include <vector>
+#include <cmath>
+
+namespace stochproc {
+
+struct Brownian {
+    double T; size_t N; double dt;
+    explicit Brownian(double T_, size_t N_):T(T_),N(N_),dt(T_/double(N_)){}
+
+    // simulate single path starting at W0 (default 0)
+    std::vector<double> sample(RNG &rng, double W0 = 0.0) const {
+        std::vector<double> W(N+1);
+        W[0] = W0;
+        for(size_t k=1;k<=N;k++){
+            double z = rng.normal();
+            W[k] = W[k-1] + std::sqrt(dt) * z;
+        }
+        return W;
+    }
+
+    // sample many paths (naive version)
+    std::vector<std::vector<double>> sample_paths(RNG &rng, size_t M, double W0 = 0.0) const {
+        std::vector<std::vector<double>> out; out.reserve(M);
+        for(size_t m=0;m<M;m++){
+            RNG r = rng.fork(unsigned(m));
+            out.push_back(sample(r,W0));
+        }
+        return out;
+    }
+};
+
+} // namespace stochproc
+</code></pre>
+
+<p><strong>Brownian bridge</strong></p>
+<p>To insert a conditioned point at time \(t\) given endpoints \((0, W_0)\) and \((T, W_T)\):
+\[W_t\mid W_T=w_T \sim N\Big(\frac{t}{T}w_T,\; t\Big(1-\frac{t}{T}\Big)\Big).\]
+This is used in exact sampling of extrema or to refine paths with adaptive time-stepping.</p>
+
+<p><strong>C) General SDE Solver</strong></p>
+<p>For scalar SDEs
+\[dX_t = a(X_t,t)\,dt + b(X_t,t)\,dW_t,\quad X_0=x_0,\]
+implement Euler–Maruyama and Milstein. Milstein needs \(\partial_x b\) for the scalar case and yields higher strong order.</p>
+
+<pre><code>// sde.hpp
+#pragma once
+#include "rng.hpp"
+#include <vector>
+#include <functional>
+
+namespace stochproc {
+
+struct SDE_Solver {
+    using drift_t = std::function<double(double,double)>;
+    using diff_t  = std::function<double(double,double)>;
+    using diff_deriv_t = std::function<double(double,double)>; // partial_x b
+
+    double T; size_t N; double dt;
+    drift_t a; diff_t b; diff_deriv_t bx; // bx optional (for Milstein)
+
+    SDE_Solver(double T_, size_t N_, drift_t a_, diff_t b_, diff_deriv_t bx_ = nullptr)
+    :T(T_),N(N_),dt(T_/double(N_)),a(a_),b(b_),bx(bx_){}
+
+    std::vector<double> euler(double x0, RNG &rng) const {
+        std::vector<double> X(N+1); X[0]=x0;
+        for(size_t n=0;n<N;n++){
+            double t = n*dt;
+            double dw = std::sqrt(dt) * rng.normal();
+            X[n+1] = X[n] + a(X[n],t)*dt + b(X[n],t)*dw;
+        }
+        return X;
+    }
+
+    std::vector<double> milstein(double x0, RNG &rng) const {
+        if(!bx) throw std::runtime_error("Milstein requires derivative of diffusion");
+        std::vector<double> X(N+1); X[0]=x0;
+        for(size_t n=0;n<N;n++){
+            double t = n*dt;
+            double dw = std::sqrt(dt) * rng.normal();
+            double bn = b(X[n],t); double bxn = bx(X[n],t);
+            X[n+1] = X[n] + a(X[n],t)*dt + bn*dw + 0.5*bn*bxn*(dw*dw - dt);
+        }
+        return X;
+    }
+};
+
+} // namespace stochproc
+</code></pre>
+
+<p><strong>Example usage</strong></p>
+<pre><code>// main.cpp
+#include "rng.hpp"
+#include "sde.hpp"
+#include <iostream>
+
+int main(){
+using namespace stochproc;
+RNG rng(2025);
+double T=1.0; size\_t N=1000; double S0=100.0;
+double mu=0.05, sigma=0.2;
+SDE\_Solver solver(T,N,
+\[&]\(double x,double t){ return mu*x; },
+\[&]\(double x,double t){ return sigma*x; },
+\[&]\(double x,double t){ return sigma; }
+);
+auto path = solver.milstein(S0, rng);
+std::cout << "S\_T = " << path.back() << '\n';
+} </code></pre>
+
+<p><strong>Validation & testing</strong></p>
+<ul>
+<li>Compare sample mean/variance for GBM against analytic moments: \(\mathbb{E}[S_T]=S_0e^{\mu T}\), \(\mathrm{Var}(S_T)=S_0^2 e^{2\mu T}(e^{\sigma^2 T}-1)\).</li>
+<li>Convergence checks: compute strong and weak errors by comparing fine and coarse time-step solutions over many trials.</li>
+<li>Use deterministic seeds and regression tests to detect accidental changes in numerical behavior.</li>
+</ul>
+
+<p><strong>Performance tips</strong></p>
+<ul>
+<li>Parallelize independent path generation (OpenMP, TBB). Use <code>rng.fork(thread_id)</code> for safe parallel RNGs.</li>
+<li>Template SDE_Solver on functor types to eliminate virtual call overhead in tight loops.</li>
+<li>Pre-allocate arrays and avoid pushing into vectors in inner loops when generating many paths.</li>
+</ul>
+
+<p><strong>Extensions</strong></p>
+<ul>
+<li>Multidimensional solvers using linear algebra libraries (Eigen) and correlated Brownian increments via Cholesky decomposition.</li>
+<li>Adaptive timestep methods and strong-stability preserving integrators for stiff SDEs.</li>
+<li>Exact samplers for special processes (OU, CIR) and advanced variance reduction layers in the library (antithetic, control variates, importance sampling hooks).</li>
+</ul>
+
+<p>---</p>
+<p><strong>10. Advanced C++ Techniques — Multithreading Simulations, Performance Tuning, Memory Management</strong></p> <p><em>Multithreading simulations — goals & scalability.</em> When you parallelize a simulation the ideal speedup is measured by the ratio \[ S(N)=\frac{T_{\text{serial}}}{T_{\text{parallel}}(N)}. \] Two useful models are Amdahl’s law and Gustafson’s law. If \(p\) is the parallel fraction of work then Amdahl gives \[ S_{\text{Amdahl}}(N)=\frac{1}{(1-p)+\tfrac{p}{N}}, \] which shows diminishing returns as \(N\to\infty\) when \((1-p)>0\). Gustafson (better for scalable problems) expresses effective speedup as \[ S_{\text{Gustafson}}(N)=(1-p)+pN, \] assuming the parallel portion grows with \(N\). In practice measure \(p\) and use these formulas to set realistic expectations.</p> <p><em>Multithreading patterns & correctness.</em> Use thread pools for many independent path simulations (work-stealing pools are good for load balance). For reductions (sums, averages) use a tree-reduction or per-thread partials then combine to avoid contention. Ensure reproducibility: give each worker its own RNG seeded deterministically (e.g. base_seed.fork(thread_id)) and avoid sharing mutable state. When race conditions are possible, prefer message-passing (task queue) or fine-grained synchronization (atomic updates or `std::mutex`) only where necessary — heavy locking kills throughput.</p> <p><em>Parallel reduction (example formula).</em> If each of \(N_t\) threads computes a partial sum \(s_i\) over \(M_i\) samples, then global mean is \[ \bar{x}=\frac{\sum_{i=1}^{N_t} s_i}{\sum_{i=1}^{N_t} M_i}. \] Compute the numerator/denominator per-thread and combine once to minimize synchronization points.</p> <p><em>Performance tuning — roofline & arithmetic intensity.</em> The roofline model helps decide whether a kernel is compute- or memory-bound. With peak flop-rate \(F_{\max}\) (flops/s) and memory bandwidth \(B\) (bytes/s), and arithmetic intensity \(I\) (flops/byte), the achievable performance is \[ P_{\text{achievable}} = \min\big(F_{\max},\, B\cdot I\big). \] Raise \(I\) (e.g., by reusing data in caches or blocking) to shift work from memory-bound to compute-bound.</p> <p><em>Cache & data layout.</em> Design your data structures so hot loops access contiguous memory to exploit spatial locality and vector loads. If a cache line has size \(L\) bytes and your element size is \(e\), then contiguous access processes \(\frac{L}{e}\) elements per cache fill. Avoid false sharing by aligning and padding thread-writable structures so that two threads don’t write to the same cache line. In C++ use alignas and manual padding when necessary.</p> <p><em>SIMD & vectorization.</em> Vectorization multiplies throughput by packing independent scalar ops into SIMD lanes. Let the vector width be \(W\) (elements per vector). Theoretical speedup from vectorization is up to \(W\), but practical gain depends on memory bandwidth and instruction mix. Use compiler reports (`-Rpass=loop-vectorize` / `-qopt-report`) and intrinsics or compiler pragmas only when auto-vectorization fails.</p> <p><em>Profiling & hotspots.</em> Always profile first (wall-clock, CPU cycles, and hardware counters). Identify hotspots and optimize the top ~10% of code that cost ~90% of time. Tools: `perf`, VTune, Instruments, or platform profilers. Optimize one bottleneck at a time and validate correctness and numerical stability after each change.</p> <p><em>Memory management — safety & speed.</em> Prefer RAII for deterministic resource lifetime: wrap allocations in objects whose destructors free resources. Use `std::unique_ptr<T[]>` for heap arrays and `std::vector<T>` for resizable contiguous storage. Avoid `new`/`delete` pairs in hot loops.</p> <p><em>Custom allocators & pooling.</em> For massive simulations that repeatedly allocate many small objects, a pool allocator reduces fragmentation and overhead. If requests are fixed-size, a free-list allocator gives O(1) alloc/free. The effective fragmentation fraction \(F\) can be estimated as \[ F = 1 - \frac{\text{live bytes}}{\text{allocated bytes}}, \] and good pooling lowers \(F\) substantially.</p> <p><em>Alignment, padding & false sharing.</em> To avoid false sharing, ensure thread-local data sits on separate cache lines. If cache-line size is \(L\), allocate thread-blocks as \[ \text{struct ThreadData\{ alignas(L) \; double localSum; \; char pad[L - sizeof(double)]; \};} \] so each `ThreadData` begins on its own cache line.</p> <p><em>Memory bandwidth vs compute — rule of thumb.</em> If the kernel performs \(f\) flops and reads/writes \(b\) bytes per iteration, arithmetic intensity is \(I=f/b\). If \(I < F_{\max}/B\) the kernel is memory-bound; optimize data movement (blocking, compression, streaming stores) first. Use streaming (`_mm_stream_ps` / compiler flags) for write-once buffers to avoid polluting caches.</p> <p><em>Concurrency libraries & examples.</em> Prefer high-level concurrency primitives when possible: `std::async`, `std::thread` + thread pool, or OpenMP for simple loops. Example pattern for path-parallel Monte Carlo (pseudocode): each thread gets `rng.fork(thread_id)`, pre-allocates its local buffer, generates \(M\) paths and computes partial statistics, then a single atomic or locked reduction merges the results at the end.</p> <p><em>Testing & determinism.</em> Concurrency complicates reproducibility. To get deterministic runs across thread counts, 1) partition work deterministically (assign contiguous sample ranges per thread), 2) use per-thread RNGs with deterministic seeds, and 3) perform associative reductions carefully (pairwise summation can change floating-point results — use compensated summation / Kahan summation to reduce error).</p> <p><em>Summary checklist (practical)</em> — before optimizing: (1) profile and identify hotspots; (2) ensure good data locality & contiguous access; (3) minimize synchronization and use per-thread buffers; (4) increase arithmetic intensity where possible; (5) apply SIMD and compiler-vectorization hints; (6) manage memory with RAII and pool allocators for heavy allocation patterns; (7) validate accuracy after each optimization step.</p>
+    <p>
+<h3>11. Arbitrage and Risk-Neutral Pricing</h3>
+
+The cornerstone of modern mathematical finance is the principle of **no arbitrage**. If a market allows a risk-free profit without investment, it is unstable and inconsistent. To eliminate such inconsistencies, pricing models are built under the **arbitrage-free assumption**.  
+
+---
+
+<b>11.1 Arbitrage-Free Markets</b>  
+
+Arbitrage is defined as the ability to construct a portfolio with:  
+1. Zero initial cost,  
+2. Non-negative future payoff,  
+3. Positive payoff with positive probability.  
+
+Formally, a market is **arbitrage-free** if no such portfolio exists.  
+The **Fundamental Theorem of Asset Pricing (FTAP)** states:  
+
+\[
+\text{No Arbitrage} \quad \iff \quad \exists \; \text{an equivalent martingale measure } \mathbb{Q}
+\]
+
+---
+
+<b>11.2 Martingale Measures</b>  
+
+In a risk-neutral world, all discounted asset prices evolve as **martingales** under the risk-neutral measure \( \mathbb{Q} \).  
+
+Let \( B_t = e^{rt} \) be the bank account (risk-free asset), and \( S_t \) the stock price. Then under \( \mathbb{Q} \):  
+
+\[
+\tilde{S}_t = \frac{S_t}{B_t} \quad \text{is a martingale.}
+\]
+
+This means:  
+
+\[
+\mathbb{E}^{\mathbb{Q}}[\tilde{S}_T \mid \mathcal{F}_t] = \tilde{S}_t
+\]
+
+where \( r \) is the risk-free rate. This fundamental shift allows us to replace the real-world drift \( \mu \) with \( r \) in pricing formulas.  
+
+---
+
+<b>11.3 Black–Scholes Model</b>  
+
+The Black–Scholes model assumes the stock follows a Geometric Brownian Motion (GBM):  
+
+\[
+dS_t = \mu S_t \, dt + \sigma S_t \, dW_t
+\]
+
+Under the risk-neutral measure, \( \mu \) is replaced by \( r \):  
+
+\[
+dS_t = r S_t \, dt + \sigma S_t \, dW_t^{\mathbb{Q}}
+\]
+
+The price of a European option is then:  
+
+\[
+V(t, S_t) = e^{-r(T-t)} \mathbb{E}^{\mathbb{Q}}\Big[ \, \text{Payoff}(S_T) \;\Big|\; S_t \Big]
+\]
+
+For a European call option with strike \( K \):  
+
+\[
+C(t, S_t) = S_t \, \Phi(d_1) - K e^{-r(T-t)} \Phi(d_2)
+\]
+
+with  
+
+\[
+d_1 = \frac{\ln(S_t/K) + (r + \tfrac{1}{2}\sigma^2)(T-t)}{\sigma \sqrt{T-t}}, 
+\quad d_2 = d_1 - \sigma \sqrt{T-t}
+\]
+
+where \( \Phi \) is the standard normal CDF.  
+
+---
+
+<b>Numerical Example (C++ Implementation)</b>  
+</p>
+
+<pre><code language="language-cpp">
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;random&gt;
+
+// Standard normal CDF (approximation using error function)
+double norm_cdf(double x) {
+    return 0.5 * std::erfc(-x / std::sqrt(2));
+}
+
+class BlackScholes {
+private:
+    double S0, K, r, sigma, T;
+
+public:
+    BlackScholes(double S0_, double K_, double r_, double sigma_, double T_)
+        : S0(S0_), K(K_), r(r_), sigma(sigma_), T(T_) {}
+
+    double callPrice() {
+        double d1 = (std::log(S0 / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
+        double d2 = d1 - sigma * std::sqrt(T);
+        return S0 * norm_cdf(d1) - K * std::exp(-r * T) * norm_cdf(d2);
+    }
+
+    double putPrice() {
+        double d1 = (std::log(S0 / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
+        double d2 = d1 - sigma * std::sqrt(T);
+        return K * std::exp(-r * T) * norm_cdf(-d2) - S0 * norm_cdf(-d1);
+    }
+};
+
+int main() {
+    double S0 = 100.0;    // Initial stock price
+    double K = 100.0;     // Strike price
+    double r = 0.05;      // Risk-free rate
+    double sigma = 0.2;   // Volatility
+    double T = 1.0;       // Time to maturity (1 year)
+
+    BlackScholes bs(S0, K, r, sigma, T);
+    std::cout &lt;&lt; "European Call Price: " &lt;&lt; bs.callPrice() &lt;&lt; std::endl;
+    std::cout &lt;&lt; "European Put Price : " &lt;&lt; bs.putPrice() &lt;&lt; std::endl;
+}
+</code></pre>
+<h2 id="ch12">12. Option Pricing in C++</h2>
+<p>
+<b>European Options:</b>  
+The value of a European call option in the Black–Scholes framework is:  
+
+\[
+C(S_0, K, T) = S_0 \, N(d_1) - K e^{-rT} N(d_2),
+\]  
+
+where  
+
+\[
+d_{1} = \frac{\ln\left(\frac{S_0}{K}\right) + \left(r + \tfrac{\sigma^2}{2}\right)T}{\sigma\sqrt{T}}, \quad
+d_{2} = d_{1} - \sigma \sqrt{T}.
+\]
+
+Here, \(N(\cdot)\) is the standard normal CDF.  
+
+<b>Binomial Model:</b>  
+The binomial tree approximates option pricing with up/down movements:  
+
+\[
+u = e^{\sigma \sqrt{\Delta t}}, \quad d = \frac{1}{u}, \quad p = \frac{e^{r \Delta t} - d}{u-d}.
+\]
+
+<b>Greeks Computation:</b>  
+- Delta: \(\Delta = \frac{\partial C}{\partial S}\)  
+- Gamma: \(\Gamma = \frac{\partial^2 C}{\partial S^2}\)  
+- Vega: sensitivity to volatility  
+- Theta: sensitivity to time  
+
+<pre><code language="cpp">
+class BlackScholes {
+public:
+    double S, K, r, sigma, T;
+    BlackScholes(double S_, double K_, double r_, double sigma_, double T_)
+        : S(S_), K(K_), r(r_), sigma(sigma_), T(T_) {}
+
+    double N(double x); // Normal CDF
+    double price() {
+        double d1 = (log(S/K) + (r + 0.5*sigma*sigma)*T)/(sigma*sqrt(T));
+        double d2 = d1 - sigma*sqrt(T);
+        return S*N(d1) - K*exp(-r*T)*N(d2);
+    }
+};
+</code></pre>
+</p>
+
+---
+
+<h2 id="ch13">13. Exotic Derivatives</h2>
+<p>
+<b>Asian Options:</b> depend on the average price:  
+
+\[
+C = e^{-rT}\, \mathbb{E}\left[\max\left(\frac{1}{T}\int_0^T S_t dt - K, 0\right)\right].
+\]
+
+<b>Barrier Options:</b> become active (knock-in) or void (knock-out) if the asset hits a barrier.  
+
+<b>Monte Carlo Pricing:</b> Monte Carlo simulation for exotic payoffs:  
+
+<pre><code language="cpp">
+class AsianOptionMC {
+public:
+    double simulatePath(int steps, double dt);
+    double priceMC(int sims, int steps, double dt) {
+        double payoffSum = 0.0;
+        for(int i=0;i<sims;i++) {
+            double avg = simulatePath(steps, dt);
+            payoffSum += std::max(avg - K, 0.0);
+        }
+        return exp(-r*T) * (payoffSum/sims);
+    }
+};
+</code></pre>
+</p>
+
+---
+
+<h2 id="ch14">14. Interest Rate Models</h2>
+<p>
+<b>Vasicek Model:</b> mean-reverting short-rate model:  
+
+\[
+dr_t = a(b-r_t)dt + \sigma dW_t.
+\]
+
+<b>CIR Model:</b> ensures positivity:  
+
+\[
+dr_t = a(b-r_t)dt + \sigma\sqrt{r_t}dW_t.
+\]
+
+<b>Hull–White Model:</b>  
+
+\[
+dr_t = (\theta(t) - a r_t)dt + \sigma dW_t.
+\]
+
+<pre><code language="cpp">
+class Vasicek {
+public:
+    double a, b, sigma, r0;
+    Vasicek(double a_, double b_, double sigma_, double r0_) :
+        a(a_), b(b_), sigma(sigma_), r0(r0_) {}
+    double simulate(double T, int steps);
+};
+</code></pre>
+</p>
+
+---
+
+<h2 id="ch15">15. Portfolio Optimization & Risk Management</h2>
+<p>
+<b>Value-at-Risk (VaR):</b>  
+
+\[
+\text{VaR}_{\alpha} = \inf \{ x \in \mathbb{R} : P(L > x) \leq 1-\alpha \}.
+\]
+
+<b>Hedging Strategies:</b>  
+Delta-hedging adjusts stock holdings to neutralize risk.  
+
+<b>Numerical Experiments:</b> Monte Carlo backtesting VaR.  
+
+<pre><code language="cpp">
+class Portfolio {
+public:
+    std::vector<double> weights, returns;
+    double VaR(double alpha);
+    double optimize(); // Mean-variance optimization
+};
+</code></pre>
+</p>
+
+---
+
+<h2 id="ch16">16. Beyond Finance</h2>
+<p>
+<b>Applications in Physics:</b> Langevin dynamics of particles:  
+
+\[
+dx_t = -\gamma x_t dt + \sigma dW_t.
+\]
+
+<b>Applications in Biology:</b> Population models with noise:  
+
+\[
+dN_t = rN_t(1 - \frac{N_t}{K})dt + \sigma N_t dW_t.
+\]
+
+<b>Engineering Simulations:</b> Reliability under random shocks (stochastic fatigue).  
+</p>
+
+---
+
+<h2 id="ch17">17. Challenges & Open Problems</h2>
+<p>
+<b>Numerical Stability:</b> SDE schemes may diverge under large \(\Delta t\).  
+
+<b>Model Risk:</b> Incorrect assumptions (Gaussian returns) cause systemic errors.  
+
+<b>Machine Learning + Stochastic Calculus:</b>  
+Hybrid models use neural networks to approximate stochastic dynamics. Example: Deep BSDE solvers.  
+
+<pre><code language="cpp">
+// Pseudo-ML interface in C++ for hybrid SDE pricing
+class NeuralSDE {
+public:
+    void train(std::vector<double> paths);
+    double predict(double S, double t);
+};
+</code></pre>
+</p>
+<h2 id="ch18">18. Machine Learning in Finance</h2>
+<p>
+<b>Introduction:</b>  
+Machine Learning (ML) is transforming finance by detecting patterns, reducing dimensionality, and approximating stochastic processes.  
+It does not replace stochastic calculus but complements it. For example, option pricing can be reformulated as a learning problem,  
+where neural networks approximate solutions of stochastic differential equations (SDEs).  
+</p>
+
+<p>
+<b>1. Regression and Classification:</b>  
+- Predicting asset returns using regression:  
+
+\[
+\hat{y}_t = f(x_t) + \epsilon_t
+\]
+
+where \(x_t\) includes features like volatility, volume, and macro variables.  
+
+- Classification for default prediction:  
+
+\[
+P(\text{default} | X) = \sigma(w^\top X),
+\]
+
+where \(\sigma\) is the logistic function.  
+</p>
+
+<p>
+<b>2. Reinforcement Learning in Trading:</b>  
+- Define states \(S_t\) (market features), actions \(A_t\) (buy/sell/hold), reward \(R_t\) (PnL).  
+- Optimize using Q-learning or policy gradients.  
+
+\[
+Q^\pi(s,a) = \mathbb{E}\left[ \sum_{t=0}^\infty \gamma^t R_t \,\bigg|\, S_0 = s, A_0 = a \right].
+\]
+</p>
+
+<p>
+<b>3. Deep Learning for Option Pricing:</b>  
+Neural networks approximate the solution to Black–Scholes PDE or SDEs:  
+
+\[
+dS_t = \mu S_t dt + \sigma S_t dW_t.
+\]
+
+We approximate option price \(V(S,t)\) by a neural net \(V_\theta(S,t)\).  
+The training loss enforces Ito’s lemma:  
+
+\[
+\mathcal{L}(\theta) = \mathbb{E}\Big[\big(\partial_t V_\theta + \tfrac{1}{2}\sigma^2 S^2 \partial_{SS}V_\theta + rS \partial_S V_\theta - rV_\theta\big)^2\Big].
+\]
+</p>
+
+<pre><code language="cpp">
+// Simple C++ skeleton for ML in finance (pseudo)
+class NeuralOption {
+public:
+    std::vector<double> weights;
+    NeuralOption(int layers, int nodes);
+    double forward(double S, double t);
+    void train(std::vector<std::pair<double,double>> data);
+};
+
+// Usage: NeuralOption net(3, 32);
+// net.train(training_data);
+</code></pre>
+
+<p>
+<b>4. Variance Reduction with ML:</b>  
+Control variates can be learned by ML to reduce variance in Monte Carlo.  
+For example, a neural net predicts continuation values in American option pricing (Longstaff-Schwartz method).  
+
+\[
+\hat{C}(S_t) \approx \mathbb{E}[V(S_{t+1}) | S_t].
+\]
+</p>
+
+<p>
+<b>5. Generative Models for Market Simulation:</b>  
+GANs (Generative Adversarial Networks) can generate realistic asset paths.  
+Instead of assuming Brownian motion, we learn the empirical distribution.  
+
+\[
+S_{t+1} = G_\theta(z_t, S_t), \quad z_t \sim \mathcal{N}(0,1).
+\]
+</p>
+
+<pre><code language="cpp">
+// Monte Carlo + ML hybrid path generator
+class MLPathSimulator {
+public:
+    double generatePath(double S0, int steps);
+    void trainGenerator(std::vector<double> historicalReturns);
+};
+</code></pre>
+
+<p>
+<b>6. Risk Management with ML:</b>  
+Machine learning detects nonlinear correlations and tail risks better than Gaussian VaR.  
+For instance, decision trees/random forests can capture regime shifts in volatility.  
+
+</p>
+
+<p>
+<b>7. Challenges:</b>  
+- <i>Overfitting:</i> ML may fit noise in financial data.  
+- <i>Interpretability:</i> Black-box models lack transparency.  
+- <i>Data scarcity:</i> High-frequency data may not reflect long-term structure.  
+</p>
+
+
+</p>
+</p>
+</p>
+
